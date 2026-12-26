@@ -255,7 +255,7 @@ export default function CityPerformancePage() {
 
       {/* 6 Visualizations Grid */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <Card title="1. City-wise Net GMV" subtitle="Delivered GMV net of linked refunds (INR)">
+        <Card title="Net GMV by City" subtitle="Delivered GMV net of linked refunds (INR)">
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={visibleCities} margin={{ top: 10, right: 16, left: 10, bottom: 5 }}>
@@ -285,7 +285,7 @@ export default function CityPerformancePage() {
           </div>
         </Card>
 
-        <Card title="2. City-wise Night Contribution Margin / Order" subtitle="Includes ₹2,300 fixed cost per store-night">
+        <Card title="Night Contribution Margin per Order" subtitle="Includes ₹2,300 fixed cost per store-night">
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={visibleCities} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
@@ -315,7 +315,7 @@ export default function CityPerformancePage() {
           </div>
         </Card>
 
-        <Card title="3. Day vs Night Contribution Margin / Order" subtitle="Comparing daytime profitability against midnight-to-4 AM">
+        <Card title="Day vs Night Contribution Margin / Order" subtitle="Comparing daytime profitability against midnight-to-4 AM">
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={visibleCities} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
@@ -343,7 +343,7 @@ export default function CityPerformancePage() {
           </div>
         </Card>
 
-        <Card title="4. City-wise Hourly Order Demand (IST)" subtitle="24-hour order profile across all 4 cities">
+        <Card title="Hourly Order Demand by City (IST)" subtitle="24-hour order profile across all 4 cities">
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={mergedHourlyDemand} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
@@ -377,7 +377,7 @@ export default function CityPerformancePage() {
           </div>
         </Card>
 
-        <Card title="5. City-wise Refund Rate (%)" subtitle="Absolute linked refunded GMV as % of delivered GMV">
+        <Card title="Refund Rate by City (%)" subtitle="Absolute linked refunded GMV as % of delivered GMV">
           <div className="h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={visibleCities} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
@@ -399,7 +399,7 @@ export default function CityPerformancePage() {
           </div>
         </Card>
 
-        <Card title="6. City-wise On-Time Delivery (%)" subtitle="Delivered within promised minutes">
+        <Card title="On-Time Delivery by City (%)" subtitle="Delivered within promised minutes">
           <div className="h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={visibleCities} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>

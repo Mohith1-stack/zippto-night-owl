@@ -244,7 +244,7 @@ export default function CustomerBehaviourPage() {
 
       {/* Section 1: Day/Night Overlap Question */}
       <Card
-        title="Do Night Customers Order More During the Day Too? (Customer Overlap)"
+        title="Daytime Activity of Night vs Non-Night Customers"
         subtitle={ovData.causal_caveat}
         action={<Badge tone="warning">Observational / Selection Caveat</Badge>}
       >

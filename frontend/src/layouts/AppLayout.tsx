@@ -104,7 +104,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
                   ZIPPTO NIGHT OWL
                 </div>
                 <div className="truncate text-[10px] text-slate-400">
-                  Late Night Delivery Intelligence
+                  Late-Night Analytics
                 </div>
               </div>
             )}

@@ -390,7 +390,7 @@ export default function UnitEconomicsPage() {
       {/* A. Financial Waterfall + E. Per-Order Cost Composition */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <Card
-          title="A. Contribution Margin Financial Waterfall"
+          title="Contribution Margin Financial Waterfall"
           subtitle="Bridge from 22% Merchandise Gross Margin to final Contribution Margin (INR)"
           className="lg:col-span-2"
           action={
@@ -479,7 +479,7 @@ export default function UnitEconomicsPage() {
         </Card>
 
         <Card
-          title="E. Per-Order Cost Composition"
+          title="Per-Order Cost Composition"
           subtitle="Variable rider & packaging costs vs allocated night store cost per order"
         >
           <div className="h-80 w-full">
@@ -513,7 +513,7 @@ export default function UnitEconomicsPage() {
       {/* B & C */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card
-          title="B. City-Level Contribution Margin (Night & Day)"
+          title="City-Level Contribution Margin (Night & Day)"
           subtitle="Total INR Contribution Margin across segments"
         >
           <div className="h-72 w-full">
@@ -550,7 +550,7 @@ export default function UnitEconomicsPage() {
         </Card>
 
         <Card
-          title="C. Hourly Band Contribution Margin / Order"
+          title="Hour-Band Contribution Margin / Order"
           subtitle="Unit margin progression across the 6 IST hour bands"
         >
           <div className="h-72 w-full">
@@ -585,7 +585,7 @@ export default function UnitEconomicsPage() {
 
       {/* D. Store-Night Cost & Zero-Order Nights Analysis */}
       <Card
-        title="D. Night Store Fixed Cost & Zero-Order Night Coverage"
+        title="Night Store Fixed Cost & Zero-Order Night Coverage"
         subtitle="₹2,300 fixed store-night charge applied to every eligible post-launch store-night, including empty nights"
       >
         <DataTable
@@ -598,7 +598,7 @@ export default function UnitEconomicsPage() {
       {/* Complete Financial Breakdown Table */}
       <Card
         title="Detailed Financial P&L Breakdown"
-        subtitle="Exact INR figures from backend unit economics service (click column headers to sort)"
+        subtitle="Complete INR ledger by city, day/night segment, and hour band"
         action={
           <div className="inline-flex rounded-lg border border-[#243149] bg-[#0B1220] p-0.5 text-xs">
             {(

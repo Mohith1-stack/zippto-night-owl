@@ -422,7 +422,7 @@ export default function ExperimentAnalysisPage() {
 
       {/* Charts 1-4: Group Comparisons */}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-        <Card title="1. Night Conversion (%)" subtitle="Assigned users with >=1 night order">
+        <Card title="Night Conversion (%)" subtitle="Assigned users with >=1 night order">
           <div className="h-52 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={groupPairs.conversion}>
@@ -441,7 +441,7 @@ export default function ExperimentAnalysisPage() {
           </div>
         </Card>
 
-        <Card title="2. Night Orders / User (Primary)" subtitle="Intention-to-treat frequency across all users">
+        <Card title="Night Orders / User (Primary Outcome)" subtitle="Intention-to-treat frequency across all users">
           <div className="h-52 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={groupPairs.frequency}>
@@ -460,7 +460,7 @@ export default function ExperimentAnalysisPage() {
           </div>
         </Card>
 
-        <Card title="3. Conditional Night AOV (INR)" subtitle="Gross GMV / night orders (orderers only)">
+        <Card title="Conditional Night AOV (INR)" subtitle="Gross GMV / night orders (orderers only)">
           <div className="h-52 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={groupPairs.aov}>
@@ -479,7 +479,7 @@ export default function ExperimentAnalysisPage() {
           </div>
         </Card>
 
-        <Card title="4. Variable CM / Assigned User" subtitle="Before shared ₹2,300/night store costs">
+        <Card title="Variable Contribution Margin / Assigned User" subtitle="Before shared ₹2,300/night store costs">
           <div className="h-52 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={groupPairs.vcm}>
@@ -502,7 +502,7 @@ export default function ExperimentAnalysisPage() {
       {/* 5. Confidence Interval Forest Plot & 8. Baseline Balance SMD Plot */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card
-          title="5. Relative Lift Forest Plot (95% Confidence Intervals)"
+          title="Relative Lift Forest Plot (95% Confidence Intervals)"
           subtitle="Distinguishes statistically significant effects (CI excludes 0%) from inconclusive ones"
         >
           <div className="space-y-4">
@@ -574,7 +574,7 @@ export default function ExperimentAnalysisPage() {
         </Card>
 
         <Card
-          title="8. Pre-Experiment Baseline Balance (Absolute SMD)"
+          title="Pre-Experiment Baseline Balance (Absolute SMD)"
           subtitle="Pre-launch covariates measured prior to 2026-09-28; all |SMD| < 0.10 confirms clean balance"
         >
           <div className="h-64 w-full">
@@ -613,7 +613,7 @@ export default function ExperimentAnalysisPage() {
       {/* 6 & 7: 8-Week Novelty Analysis */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card
-          title="6. Eight-Week Orders per Assigned User (Treatment vs Control)"
+          title="Eight-Week Orders per Assigned User (Treatment vs Control)"
           subtitle="All 8 post-launch 7-day experiment windows starting 2026-09-28"
         >
           <div className="h-72 w-full">
@@ -650,7 +650,7 @@ export default function ExperimentAnalysisPage() {
         </Card>
 
         <Card
-          title="7. Novelty Effect Decay — Weekly Relative Lift (%)"
+          title="Novelty Effect Decay — Weekly Relative Lift (%)"
           subtitle={`Treatment × Week linear slope: ${wk.linear_decay_model_clustered.treat_x_week_slope.toFixed(4)}/wk (p = ${formatPValue(wk.linear_decay_model_clustered.treat_x_week_p_value)})`}
         >
           <div className="h-72 w-full">

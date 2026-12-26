@@ -243,7 +243,7 @@ export default function OverviewPage() {
       {/* Main Charts Row 1: A & B */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card
-          title="A. Night vs Day Contribution Margin"
+          title="Night vs Day Contribution Margin"
           subtitle="CM per delivered order (INR) & segment totals including ₹2,300 store-night fixed costs"
         >
           <div className="h-72 w-full">
@@ -298,7 +298,7 @@ export default function OverviewPage() {
         </Card>
 
         <Card
-          title="B. Daily Delivered Orders over Time"
+          title="Daily Delivered Orders Over Time"
           subtitle="Day vs Night daily order volume across the selected period"
         >
           <div className="h-80 w-full">
@@ -345,7 +345,7 @@ export default function OverviewPage() {
       {/* Charts Row 2: C & D */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card
-          title="C. Daily Net GMV Trend"
+          title="Daily Net GMV Trend"
           subtitle="Gross delivered GMV less linked refunds (INR)"
         >
           <div className="h-72 w-full">
@@ -383,7 +383,7 @@ export default function OverviewPage() {
         </Card>
 
         <Card
-          title="D. City Performance (Net GMV & Night Margin)"
+          title="City Performance (Net GMV & Night Margin)"
           subtitle="Ranked by Net GMV with Night CM per order comparison"
         >
           <div className="h-72 w-full">
@@ -439,7 +439,7 @@ export default function OverviewPage() {
       {/* Charts Row 3: E & F */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <Card
-          title="E. Night vs Day Order Share"
+          title="Night vs Day Order Share"
           subtitle="Share of delivered orders by IST window"
         >
           <div className="h-64 w-full">
@@ -474,7 +474,7 @@ export default function OverviewPage() {
         </Card>
 
         <Card
-          title="F. Weekly Night Demand & Margin Trend"
+          title="Weekly Night Demand & Margin Trend"
           subtitle="Weekly Night orders alongside allocated Night Contribution Margin"
           className="lg:col-span-2"
         >
@@ -518,10 +518,10 @@ export default function OverviewPage() {
         </Card>
       </div>
 
-      {/* Evidence-Based Business Insights */}
+      {/* Key Business Findings */}
       <Card
-        title="Evidence-Based Business Insights"
-        subtitle="Computed directly from backend analytical services and statistical inference engines"
+        title="Key Business Findings"
+        subtitle="Post-launch unit economics, retention, and experiment readouts"
         elevated
       >
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 text-xs">
@@ -535,7 +535,7 @@ export default function OverviewPage() {
               <span className="text-[#22C55E] font-medium">
                 {daySegment ? formatSignedINR(daySegment.contribution_margin_per_order, true) : '—'}
               </span>
-              . Night store fixed costs (₹2,300/store-night) plus elevated late-night rider payouts outweigh gross profit.
+              . Fixed store overhead (₹2,300/store-night) and ₹58/order night rider payouts offset gross margin.
             </p>
           </div>
 
@@ -554,13 +554,12 @@ export default function OverviewPage() {
           </div>
 
           <div className="rounded-lg border border-[#243149] bg-[#111A2B] p-4 space-y-1">
-            <div className="font-semibold text-slate-300">Customer Habit Signal</div>
+            <div className="font-semibold text-slate-300">Night Order Share &amp; Margin</div>
             <div className="text-sm font-semibold tabular-nums text-[#8B7CFF]">
-              Night Repeat Rate: {formatPercent(ov.night_repeat_rate_pct)}
+              {formatPercent(ov.night_share_pct)} night share · {formatPercent(ov.night_repeat_rate_pct)} repeat
             </div>
             <p className="text-slate-400">
-              Proportion of post-launch night buyers who placed 2 or more delivered night orders (all-day repeat rate:{' '}
-              {formatPercent(ov.repeat_rate_pct)}).
+              Night orders account for {formatPercent(ov.night_share_pct)} of delivered volume; {formatPercent(ov.night_repeat_rate_pct)} of night buyers placed 2+ night orders.
             </p>
           </div>
 

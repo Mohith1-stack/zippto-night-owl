@@ -400,15 +400,17 @@ export default function AssistantPage() {
               AI Provider Status
             </span>
             <Badge tone={providerStatus?.available ? 'positive' : 'warning'}>
-              {providerStatus?.available ? 'LLM Enabled' : 'Deterministic Tools'}
+              {providerStatus?.available ? 'Model Connected' : 'Deterministic Mode'}
             </Badge>
           </div>
           <p className="text-[11px] leading-relaxed text-slate-400">
-            {providerStatus?.detail ?? 'Checking assistant status...'}
+            {providerStatus?.available
+              ? providerStatus.detail
+              : 'External LLM disabled (AI_PROVIDER=none). Queries execute directly against verified warehouse metrics and SQL.'}
           </p>
           {statusQ.data && (
             <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] text-slate-400">
-              <Badge tone="neutral">{statusQ.data.available_tools.length} Allowlisted Tools</Badge>
+              <Badge tone="neutral">{statusQ.data.available_tools.length} Analytics Tools</Badge>
               <Badge tone="neutral">Source: {statusQ.data.analytics_source}</Badge>
             </div>
           )}
@@ -451,15 +453,15 @@ export default function AssistantPage() {
               <Bot className="h-4 w-4" />
             </div>
             <div>
-              <div className="text-sm font-semibold text-slate-100">ASK ZIPPTO AI</div>
+              <div className="text-sm font-semibold text-slate-100">Ask Zippto</div>
               <div className="text-[11px] text-slate-400">
-                Read-only warehouse tools · Zero hallucinated calculations · Scope: {filters.city || 'All Cities'} ({periodSummaryLabel})
+                Ask questions about orders, profitability, and customers · Scope: {filters.city || 'All Cities'} ({periodSummaryLabel})
               </div>
             </div>
           </div>
           <Badge tone="positive">
             <ShieldCheck className="h-3 w-3" />
-            SQL-Safe &amp; PII-Free
+            Verified Warehouse Metrics
           </Badge>
         </div>
 
@@ -469,10 +471,10 @@ export default function AssistantPage() {
             <div className="flex flex-col items-center justify-center py-12 text-center">
               <Bot className="h-10 w-10 text-[#8B7CFF]" />
               <h2 className="mt-3 text-base font-semibold text-slate-100">
-                Ask any business question about Zippto Night Owl
+                Ask a question about Zippto Night Owl
               </h2>
               <p className="mt-1 max-w-lg text-xs text-slate-400">
-                Every number returned here is computed directly by Zippto&apos;s validated Phase 1–6 Python &amp; SQL analytics engine with source citations, charts, and assumptions. Select a suggested question or type your own below.
+                Answers are computed directly from verified warehouse records with source queries, charts, and explicit assumptions.
               </p>
             </div>
           ) : (
@@ -654,7 +656,7 @@ export default function AssistantPage() {
 
           {sending && (
             <div className="rounded-xl border border-[#243149] bg-[#0B1220] p-4 text-xs text-slate-400 animate-pulse">
-              Running allowlisted analytics tools and validating evidence...
+              Calculating response from warehouse records...
             </div>
           )}
         </div>

@@ -165,8 +165,8 @@ export default function ReportsQualityPage() {
 
       {/* Section A: 12 Business Questions */}
       <Card
-        title="Section A: The 12 Verified Business Questions"
-        subtitle="Computed live from warehouse SQL & analytics services; expand any row to inspect and copy its SQL"
+        title="The 12 Business Questions"
+        subtitle="Verified answers and reproducible SQL queries; expand any row to inspect or copy SQL"
       >
         <div className="space-y-3">
           {questions.map((q) => {
@@ -236,8 +236,8 @@ export default function ReportsQualityPage() {
       {dq && (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <Card
-            title="Section B1: Cleaning Pipeline Before & After Counts"
-            subtitle="Deterministic deduplication, timezone normalization, refund & test filtering"
+            title="Data Cleaning Pipeline Funnel"
+            subtitle="Deduplication, timezone normalization, refund, and test-order filtering"
             action={<ShieldCheck className="h-4 w-4 text-[#22C55E]" />}
           >
             <DataTable
@@ -249,8 +249,8 @@ export default function ReportsQualityPage() {
           </Card>
 
           <Card
-            title="Section B2: Warehouse Load Audit"
-            subtitle="Table row counts reconciled against Phase 1 processed files"
+            title="Warehouse Table Reconciliation"
+            subtitle="Warehouse table counts reconciled against processed order records"
             action={<Database className="h-4 w-4 text-[#8B7CFF]" />}
           >
             <DataTable
@@ -263,10 +263,10 @@ export default function ReportsQualityPage() {
         </div>
       )}
 
-      {/* Section C: Documentation Reports */}
+      {/* Documentation Reports */}
       <Card
-        title="Section C: Technical & Analytical Documentation"
-        subtitle="Inspect existing Phase 1–4 markdown reports and schemas directly from the repository"
+        title="Analytical Reports & Schemas"
+        subtitle="Inspect verified analytical reports, data-quality logs, and database schemas"
       >
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {docs.map((doc) => (

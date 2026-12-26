@@ -169,7 +169,7 @@ export default function NightDayPage() {
       {/* 1 & 2 */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <Card
-          title="1. 24-Hour Order Distribution (IST)"
+          title="24-Hour Order Distribution (IST)"
           subtitle="Shaded purple zone highlights the 00:00–03:59 IST Night Owl window"
           className="lg:col-span-2"
         >
@@ -202,7 +202,7 @@ export default function NightDayPage() {
           </div>
         </Card>
 
-        <Card title="2. Night vs Day Order Volume" subtitle="Segment order counts and CM totals">
+        <Card title="Night vs Day Order Volume" subtitle="Segment order counts and CM totals">
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={ndQ.data} margin={{ top: 12, right: 16, left: 0, bottom: 5 }}>
@@ -234,7 +234,7 @@ export default function NightDayPage() {
 
       {/* 3, 4, 5, 6 */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <Card title="3. Hourly Gross AOV (IST)" subtitle="Average basket size by hour of order placement">
+        <Card title="Hourly Gross AOV (IST)" subtitle="Average basket size by hour of order placement">
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={hoursWithLabels} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
@@ -257,7 +257,7 @@ export default function NightDayPage() {
           </div>
         </Card>
 
-        <Card title="4. Hourly Contribution Margin / Order (IST)" subtitle="Fixed store-night costs allocated across active night store-orders">
+        <Card title="Hourly Contribution Margin / Order (IST)" subtitle="Fixed store-night costs allocated across active night store-orders">
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={hoursWithLabels} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
@@ -288,7 +288,7 @@ export default function NightDayPage() {
           </div>
         </Card>
 
-        <Card title="5. Hourly On-Time Delivery % (IST)" subtitle="Delivered within promised minutes">
+        <Card title="Hourly On-Time Delivery % (IST)" subtitle="Delivered within promised minutes">
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={hoursWithLabels} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
@@ -311,7 +311,7 @@ export default function NightDayPage() {
           </div>
         </Card>
 
-        <Card title="6. Hourly Refund Rate % (IST)" subtitle="Classified by parent order placement time in IST">
+        <Card title="Hourly Refund Rate % (IST)" subtitle="Classified by parent order placement time in IST">
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={hoursWithLabels} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
@@ -336,7 +336,7 @@ export default function NightDayPage() {
       </div>
 
       {/* 7. Weekly Night Demand Trend */}
-      <Card title="7. Weekly Night Demand Trend" subtitle="Weekly night order volume vs daytime orders">
+      <Card title="Weekly Night Demand Trend" subtitle="Weekly night order volume vs daytime orders">
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={trQ.data.weekly} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>

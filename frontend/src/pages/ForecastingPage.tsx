@@ -328,7 +328,7 @@ export default function ForecastingPage() {
       {/* Charts 1 & 2 */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card
-          title="1. Historical Night Demand vs Baseline Forecast"
+          title="Historical Night Demand vs Projection"
           subtitle={`Vertical line marks the ${fc.forecast_start_date} training cutoff boundary`}
         >
           <div className="h-72 w-full">
@@ -372,7 +372,7 @@ export default function ForecastingPage() {
         </Card>
 
         <Card
-          title="2. Daily Forecast with 80% & 95% Prediction Intervals"
+          title="Daily Projection with 80% & 95% Prediction Intervals"
           subtitle="Nonnegative predictive count intervals via Gamma-Poisson / empirical dispersion simulation"
         >
           <div className="h-72 w-full">
@@ -445,7 +445,7 @@ export default function ForecastingPage() {
       {/* Charts 3, 4, 5 */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <Card
-          title="3. City-Wise Forecast Comparison"
+          title="City-Wise Forecast Comparison"
           subtitle="Click a city bar or use the top filter to inspect a single city"
         >
           <div className="h-64 w-full">
@@ -484,7 +484,7 @@ export default function ForecastingPage() {
         </Card>
 
         <Card
-          title={`4. Daily Forecast Across Next ${fc.horizon_days} Days`}
+          title={`Daily Night Orders (${fc.forecast_start_date} to ${fc.forecast_end_date})`}
           subtitle="Predicted daily night orders by weekday cadence"
         >
           <div className="h-64 w-full">
@@ -504,7 +504,7 @@ export default function ForecastingPage() {
         </Card>
 
         <Card
-          title="5. Weekly Night Demand Comparison"
+          title="Weekly Night Demand Comparison"
           subtitle="8 observed launch weeks vs 4 forecast weeks"
         >
           <div className="h-64 w-full">
@@ -528,7 +528,7 @@ export default function ForecastingPage() {
       {/* Charts 6 & 7: Model Performance & Uncertainty */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card
-          title="6. Rolling-Origin Model Backtest Comparison (WAPE %)"
+          title="Rolling-Origin Model Backtest Comparison (WAPE %)"
           subtitle={`${perf.num_folds} chronological 7-day folds (min train ${perf.min_train_days}d); lower WAPE indicates higher accuracy`}
         >
           <div className="h-64 w-full">
@@ -559,7 +559,7 @@ export default function ForecastingPage() {
         </Card>
 
         <Card
-          title="7. Forecast Uncertainty Band Width & Weekday Cadence"
+          title="Prediction Interval Span & Weekday Cadence"
           subtitle="Daily 80% & 95% prediction interval span (orders) across the forecast horizon"
         >
           <div className="h-64 w-full">
