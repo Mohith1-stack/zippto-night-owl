@@ -1,0 +1,22 @@
+-- Rollback 002: Drop Analytical Indexes
+DROP INDEX IF EXISTS idx_fact_store_night_city_date;
+DROP INDEX IF EXISTS idx_fact_exp_group;
+DROP INDEX IF EXISTS idx_fact_refunds_refund_date;
+DROP INDEX IF EXISTS idx_fact_refunds_city;
+DROP INDEX IF EXISTS idx_fact_refunds_customer_id;
+DROP INDEX IF EXISTS idx_fact_refunds_base_order_id;
+DROP INDEX IF EXISTS idx_fact_orders_city_date;
+DROP INDEX IF EXISTS idx_fact_orders_status_launch;
+DROP INDEX IF EXISTS idx_fact_orders_launch_part;
+DROP INDEX IF EXISTS idx_fact_orders_hour_band;
+DROP INDEX IF EXISTS idx_fact_orders_order_date;
+DROP INDEX IF EXISTS idx_fact_orders_created_at_ist;
+DROP INDEX IF EXISTS idx_fact_orders_city;
+DROP INDEX IF EXISTS idx_fact_orders_rider_id;
+DROP INDEX IF EXISTS idx_fact_orders_store_id;
+DROP INDEX IF EXISTS idx_fact_orders_customer_id;
+DROP INDEX IF EXISTS idx_dim_hour_band;
+DROP INDEX IF EXISTS idx_dim_date_since_launch;
+DROP INDEX IF EXISTS idx_dim_riders_city;
+DROP INDEX IF EXISTS idx_dim_stores_city;
+DROP INDEX IF EXISTS idx_dim_customers_city;

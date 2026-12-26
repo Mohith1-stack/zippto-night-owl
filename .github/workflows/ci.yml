@@ -1,0 +1,79 @@
+name: Zippto Night Owl CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-ci:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Validate SQL migrations & secrets hygiene
+        working-directory: .
+        run: |
+          python - <<'EOF'
+          from pathlib import Path
+          import re
+          assert not Path(".env").exists(), ".env must never be committed"
+          for f in Path("analytics/sql").glob("*.sql"):
+              assert len(f.read_text(encoding="utf-8").strip()) > 20, f"Empty SQL: {f}"
+          for md in list(Path(".").rglob("*.md")):
+              txt = md.read_text(encoding="utf-8", errors="ignore")
+              assert "file:///C:" not in txt and "file:///c:" not in txt, f"Local file URI leaked in {md}"
+          print("SQL and hygiene checks passed.")
+          EOF
+
+      - name: Run pytest unit & hardening suite
+        env:
+          APP_ENV: development
+          ALLOW_SQLITE_FALLBACK: "true"
+          AI_PROVIDER: none
+        run: |
+          python -m pytest tests/test_health.py tests/test_phase9_production.py tests/test_cleaning.py tests/test_experiment.py -v
+
+  frontend-ci:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Run oxlint
+        run: npm run lint
+
+      - name: TypeScript typecheck & Vite production build
+        env:
+          VITE_API_BASE_URL: https://example-render-api.onrender.com
+        run: |
+          npx tsc -b
+          npm run build

@@ -1,0 +1,7 @@
+metric,control,treatment,abs_diff,ci_95_low,ci_95_high,rel_lift_pct,raw_p_value,holm_adjusted_p_value
+Night Orders / Assigned User (Primary ITT),0.650129,0.746706,0.096577,0.067065,0.126543,14.855,9.999000099990002e-05,Primary (unadjusted)
+Night Conversion Rate (%),21.175,21.5281,0.3531,-0.4308,1.1368,1.6675,0.3772794577213896,0.3772794577213896
+ITT Gross Night GMV / User (INR),308.514068,355.085468,46.5714,32.14111,61.483669,15.0954,9.999000099990002e-05,0.00039996000399960006
+"Conditional Night AOV (INR, descriptive)",474.5427,475.5359,0.9932,-4.257,6.1024,0.2093,0.7091454272863568,Descriptive conditional
+Variable CM / Assigned User (INR),40.29844,27.821053,-12.477387,-14.138678,-10.780669,-30.9625,9.999000099990002e-05,0.00039996000399960006
+"Variable CM / Night Order (INR, clustered)",61.9853,37.2584,-24.7269,-25.8728,-23.6092,-39.8916,See ITT CM/user,Descriptive per-order

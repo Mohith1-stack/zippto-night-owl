@@ -1,0 +1,8 @@
+segment,customers,customer_share_pct,delivered_orders,night_orders,day_orders,gmv,net_gmv,aov,orders_per_customer,night_order_share_pct,day_order_share_pct,variable_contribution_margin,segment_group
+Night-only customers,1228,2.92,4013,4013,0,1891266.02,1837996.19,471.28,3.2679,100.0,0.0,191534.04,Channel Partition (Mutually Exclusive)
+Day-only customers,28612,68.12,113541,0,113541,65337998.5,64163630.11,575.46,3.9683,0.0,100.0,11036060.49,Channel Partition (Mutually Exclusive)
+Night-and-day customers,7740,18.43,56172,25330,30842,29774540.92,29119398.11,530.06,7.2574,45.09,54.91,4232005.81,Channel Partition (Mutually Exclusive)
+No delivered purchases,4420,10.52,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Channel Partition (Mutually Exclusive)
+One-time night customers (=1),1281,3.05,5669,1281,4388,3117226.25,3053589.23,549.87,4.4254,22.6,77.4,489411.97,Night Frequency Depth
+Repeat night customers (>=2),7687,18.3,54516,28062,26454,28548580.69,27903805.07,523.67,7.092,51.47,48.53,3934127.87,Night Frequency Depth
+"High-frequency night customers (>=6, >=P90)",925,2.2,9429,6140,3289,4807340.63,4683750.52,509.85,10.1935,65.12,34.88,607977.48,Night Frequency Depth
