@@ -1,29 +1,43 @@
+﻿# Environment secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
 # Python
+.venv/
+venv/
 __pycache__/
 *.py[cod]
-.venv/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# Node / Frontend
-frontend/node_modules/
-frontend/dist/
-.vite/
+# Node
+node_modules/
+dist/
+build/
 
-# Environments & Secrets
-.env
-.env.local
-backend/.env
-frontend/.env
-
-# Local databases / large raw & generated binary artifacts
+# Local databases
 *.db
+*.sqlite
 *.sqlite3
-data/processed/
-data/raw/*.csv
-data/*.zip
 
-# OS / IDE / Logs
+# Private datasets
+data/raw/
+data/processed/
+orders.csv
+customers.csv
+experiment_assignment.csv
+riders.csv
+stores.csv
+
+# Logs and temporary files
+*.log
+*.tmp
 .DS_Store
 Thumbs.db
-.vscode/
-*.log
