@@ -4,11 +4,13 @@ import logging
 import time
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Deque, Dict
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.api.analytics import router as analytics_router
@@ -129,6 +131,23 @@ def create_app() -> FastAPI:
     application.include_router(analytics_router, prefix=settings.API_PREFIX)
     application.include_router(experiment_router, prefix=settings.API_PREFIX)
     application.include_router(assistant_router, prefix=settings.API_PREFIX)
+
+    # Serve built React SPA from the same origin when frontend/dist exists locally
+    frontend_dist = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+    if frontend_dist.is_dir() and (frontend_dist / "index.html").is_file():
+        assets_dir = frontend_dist / "assets"
+        if assets_dir.is_dir():
+            application.mount("/assets", StaticFiles(directory=str(assets_dir)), name="frontend-assets")
+
+        @application.get("/{full_path:path}", include_in_schema=False)
+        async def serve_spa(full_path: str):
+            if full_path == "api" or full_path.startswith("api/"):
+                raise HTTPException(status_code=404, detail="Not Found")
+            candidate = (frontend_dist / full_path).resolve()
+            if full_path and candidate.is_file() and candidate.is_relative_to(frontend_dist.resolve()):
+                return FileResponse(str(candidate))
+            return FileResponse(str(frontend_dist / "index.html"))
+
     return application
 
 
