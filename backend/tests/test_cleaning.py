@@ -193,7 +193,7 @@ def test_multiple_refunds_and_orphan_refund_detection():
         },
     ])
     extra.loc[:, "promo_code"] = None
-    extra.loc[:, "delivered_minutes"] = None
+    extra["delivered_minutes"] = float("nan")
     raw_multi = pd.concat([raw, extra], ignore_index=True)
     customers, stores, riders, exp = _make_dims()
     res = run_cleaning_pipeline(raw_multi, customers, stores, riders, exp)

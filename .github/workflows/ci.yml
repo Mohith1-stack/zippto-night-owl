@@ -42,13 +42,13 @@ jobs:
           print("SQL and hygiene checks passed.")
           EOF
 
-      - name: Run pytest unit & hardening suite
+      - name: Run complete backend test suite
         env:
           APP_ENV: development
           ALLOW_SQLITE_FALLBACK: "true"
           AI_PROVIDER: none
         run: |
-          python -m pytest tests/test_health.py tests/test_phase9_production.py tests/test_cleaning.py tests/test_experiment.py -v
+          python -m pytest -v
 
   frontend-ci:
     runs-on: ubuntu-latest
