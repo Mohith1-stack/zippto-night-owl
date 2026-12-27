@@ -42,7 +42,7 @@ const resolvedBaseUrl = rawApiBase
 
 export const apiClient = axios.create({
   baseURL: resolvedBaseUrl,
-  timeout: 30000,
+  timeout: 120000,
 });
 
 export function extractApiError(err: unknown): string {
