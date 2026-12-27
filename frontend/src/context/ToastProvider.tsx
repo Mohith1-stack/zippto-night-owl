@@ -1,5 +1,6 @@
 import { useCallback, useState, type ReactNode } from 'react';
 import { CheckCircle2, AlertTriangle, Info, XCircle, X } from 'lucide-react';
+import { MOTION_VARIANTS } from '../animations/variants';
 import { ToastContext, type ToastTone } from './toastStore';
 
 interface ToastItem {
@@ -49,7 +50,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           return (
             <div
               key={t.id}
-              className={`pointer-events-auto flex items-center gap-2.5 rounded-md border px-3.5 py-2.5 text-sm shadow-md ${TONE_STYLES[t.tone]}`}
+              className={`pointer-events-auto flex items-center gap-2.5 rounded-md border px-3.5 py-2.5 text-sm shadow-md ${MOTION_VARIANTS.toastEntrance} ${TONE_STYLES[t.tone]}`}
             >
               <Icon className="h-4 w-4 shrink-0" />
               <span className="text-[#202124]">{t.message}</span>

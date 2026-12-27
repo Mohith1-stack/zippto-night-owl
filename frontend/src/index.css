@@ -27,6 +27,10 @@
     --semantic-info: #4775A8;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   html,
   body {
     background-color: var(--bg-primary);
@@ -79,4 +83,212 @@
 .recharts-tooltip-label {
   color: #202124 !important;
   font-weight: 600;
+}
+
+/* ==========================================================================
+   Zippto Night Owl — GPU-Composited Motion Keyframes
+   ========================================================================== */
+
+@keyframes zipptoFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zipptoFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes zipptoKpiIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes zipptoWordmark {
+  from {
+    opacity: 0;
+    transform: translate3d(-6px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes zipptoNavIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-8px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes zipptoModalIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes zipptoDropdownIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes zipptoToastIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes zipptoSkeletonPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+@keyframes zipptoThinkingDot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.zippto-anim-fade-in {
+  animation: zipptoFadeIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zippto-anim-header-in {
+  animation: zipptoFadeIn 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zippto-anim-wordmark {
+  animation: zipptoWordmark 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zippto-anim-nav-in {
+  animation: zipptoNavIn 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zippto-anim-page-enter {
+  animation: zipptoFadeUp 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zippto-anim-kpi-in {
+  animation: zipptoKpiIn 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zippto-anim-backdrop-in {
+  animation: zipptoFadeIn 200ms ease-out both;
+}
+
+.zippto-anim-modal-in {
+  animation: zipptoModalIn 250ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zippto-anim-dropdown-in {
+  animation: zipptoDropdownIn 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zippto-anim-chat-in {
+  animation: zipptoFadeUp 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zippto-anim-heatmap-in {
+  animation: zipptoFadeIn 320ms ease-out both;
+}
+
+.zippto-anim-fade-up-sm {
+  animation: zipptoFadeUp 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zippto-anim-toast-in {
+  animation: zipptoToastIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zippto-skeleton-shimmer {
+  animation: zipptoSkeletonPulse 1.6s ease-in-out infinite;
+}
+
+.zippto-thinking-dot {
+  animation: zipptoThinkingDot 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .zippto-anim-fade-in,
+  .zippto-anim-header-in,
+  .zippto-anim-wordmark,
+  .zippto-anim-nav-in,
+  .zippto-anim-page-enter,
+  .zippto-anim-kpi-in,
+  .zippto-anim-backdrop-in,
+  .zippto-anim-modal-in,
+  .zippto-anim-dropdown-in,
+  .zippto-anim-chat-in,
+  .zippto-anim-heatmap-in,
+  .zippto-anim-fade-up-sm,
+  .zippto-anim-toast-in,
+  .zippto-skeleton-shimmer,
+  .zippto-thinking-dot {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

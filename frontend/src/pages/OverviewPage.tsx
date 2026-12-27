@@ -27,6 +27,8 @@ import {
   TrendingDown,
   TrendingUp,
 } from 'lucide-react';
+import { getChartAnimationProps } from '../animations/animationUtils';
+import { RevealSection } from '../components/motion/RevealSection';
 import { Badge } from '../components/ui/Badge';
 import { Card } from '../components/ui/Card';
 import { ErrorState } from '../components/ui/ErrorState';
@@ -184,6 +186,7 @@ export default function OverviewPage() {
       {/* 7 Top KPI Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
         <KpiCard
+          staggerIndex={0}
           label="Delivered Orders"
           value={formatNumber(ov.delivered_orders)}
           description={`${formatNumber(ov.unique_customers)} unique buyers`}
@@ -191,6 +194,7 @@ export default function OverviewPage() {
           icon={<ShoppingBag className="h-4 w-4" />}
         />
         <KpiCard
+          staggerIndex={1}
           label="Net GMV"
           value={formatINRCompact(ov.net_gmv)}
           comparison={`Gross ${formatINRCompact(ov.gross_gmv)}`}
@@ -198,6 +202,7 @@ export default function OverviewPage() {
           icon={<IndianRupee className="h-4 w-4" />}
         />
         <KpiCard
+          staggerIndex={2}
           label="Average Order Value"
           value={formatINR(ov.aov_gross_gmv, true)}
           description="Gross delivered GMV / orders"
@@ -205,6 +210,7 @@ export default function OverviewPage() {
           icon={<Activity className="h-4 w-4" />}
         />
         <KpiCard
+          staggerIndex={3}
           label="Contribution / Order"
           value={formatSignedINR(ov.contribution_margin_per_order, true)}
           comparison={`Total: ${formatINRCompact(ov.total_contribution_margin)}`}
@@ -217,6 +223,7 @@ export default function OverviewPage() {
           icon={ov.contribution_margin_per_order >= 0 ? <TrendingUp className="h-4 w-4" /> : <TrendingDown className="h-4 w-4" />}
         />
         <KpiCard
+          staggerIndex={4}
           label="Night Order Share"
           value={formatPercent(ov.night_share_pct)}
           comparison={`${formatNumber(ov.night_orders)} night orders`}
@@ -225,6 +232,7 @@ export default function OverviewPage() {
           icon={<Moon className="h-4 w-4" />}
         />
         <KpiCard
+          staggerIndex={5}
           label="Night Repeat Rate"
           value={formatPercent(ov.night_repeat_rate_pct)}
           comparison={`All-day repeat: ${formatPercent(ov.repeat_rate_pct)}`}
@@ -232,6 +240,7 @@ export default function OverviewPage() {
           icon={<Repeat className="h-4 w-4" />}
         />
         <KpiCard
+          staggerIndex={6}
           label="On-Time Delivery"
           value={formatPercent(ov.on_time_pct)}
           description="Delivered <= promised mins"
@@ -267,7 +276,7 @@ export default function OverviewPage() {
                     String(name ?? ''),
                   ]}
                 />
-                <Bar dataKey="contribution_margin_per_order" name="CM / Order" radius={[6, 6, 0, 0]} maxBarSize={72} isAnimationActive={false}>
+                <Bar dataKey="contribution_margin_per_order" name="CM / Order" radius={[6, 6, 0, 0]} maxBarSize={72} {...getChartAnimationProps()}>
                   {ndData.map((entry) => (
                     <Cell
                       key={entry.day_part}
@@ -324,7 +333,7 @@ export default function OverviewPage() {
                   stroke={CHART_COLORS.cyan}
                   fill={CHART_COLORS.cyan}
                   fillOpacity={0.25}
-                  isAnimationActive={false}
+                  {...getChartAnimationProps()}
                 />
                 <Area
                   type="monotone"
@@ -334,7 +343,7 @@ export default function OverviewPage() {
                   stroke={CHART_COLORS.accent}
                   fill={CHART_COLORS.accent}
                   fillOpacity={0.55}
-                  isAnimationActive={false}
+                  {...getChartAnimationProps()}
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -375,7 +384,7 @@ export default function OverviewPage() {
                   fill={CHART_COLORS.positive}
                   fillOpacity={0.18}
                   strokeWidth={2}
-                  isAnimationActive={false}
+                  {...getChartAnimationProps()}
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -419,7 +428,7 @@ export default function OverviewPage() {
                   ]}
                 />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar yAxisId="left" dataKey="net_gmv" name="Net GMV" fill={CHART_COLORS.accent} radius={[5, 5, 0, 0]} maxBarSize={48} isAnimationActive={false} />
+                <Bar yAxisId="left" dataKey="net_gmv" name="Net GMV" fill={CHART_COLORS.accent} radius={[5, 5, 0, 0]} maxBarSize={48} {...getChartAnimationProps()} />
                 <Line
                   yAxisId="right"
                   type="monotone"
@@ -428,7 +437,7 @@ export default function OverviewPage() {
                   stroke={CHART_COLORS.warning}
                   strokeWidth={2.5}
                   dot={{ r: 4, fill: CHART_COLORS.warning }}
-                  isAnimationActive={false}
+                  {...getChartAnimationProps()}
                 />
               </ComposedChart>
             </ResponsiveContainer>
@@ -452,7 +461,7 @@ export default function OverviewPage() {
                   innerRadius={56}
                   outerRadius={86}
                   paddingAngle={3}
-                  isAnimationActive={false}
+                  {...getChartAnimationProps()}
                 >
                   {sharePie.map((entry) => (
                     <Cell key={entry.name} fill={entry.color} />
@@ -501,7 +510,7 @@ export default function OverviewPage() {
                   }}
                 />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar yAxisId="left" dataKey="night_orders" name="Night Orders" fill={CHART_COLORS.accent} radius={[4, 4, 0, 0]} maxBarSize={36} isAnimationActive={false} />
+                <Bar yAxisId="left" dataKey="night_orders" name="Night Orders" fill={CHART_COLORS.accent} radius={[4, 4, 0, 0]} maxBarSize={36} {...getChartAnimationProps()} />
                 <Line
                   yAxisId="right"
                   type="monotone"
@@ -510,7 +519,7 @@ export default function OverviewPage() {
                   stroke={CHART_COLORS.negative}
                   strokeWidth={2}
                   dot={{ r: 3.5 }}
-                  isAnimationActive={false}
+                  {...getChartAnimationProps()}
                 />
               </ComposedChart>
             </ResponsiveContainer>
@@ -519,6 +528,7 @@ export default function OverviewPage() {
       </div>
 
       {/* Key Business Findings */}
+      <RevealSection>
       <Card
         title="Key Business Findings"
         subtitle="Post-launch unit economics, retention, and experiment readouts"
@@ -606,6 +616,7 @@ export default function OverviewPage() {
           </div>
         </div>
       </Card>
+      </RevealSection>
     </div>
   );
 }

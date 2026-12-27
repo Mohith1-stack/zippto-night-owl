@@ -1,4 +1,9 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { useLocation } from 'react-router-dom';
+import { useCountUp, wasRouteVisited } from '../../animations/animationUtils';
+import { MOTION_DURATION_MS } from '../../animations/motionConfig';
+import { CARD_HOVER_CLASS, buildStaggerStyle } from '../../animations/transitions';
+import { MOTION_VARIANTS } from '../../animations/variants';
 
 export interface KpiCardProps {
   label: string;
@@ -8,6 +13,8 @@ export interface KpiCardProps {
   comparison?: string;
   tone?: 'neutral' | 'positive' | 'negative' | 'warning' | 'accent';
   icon?: ReactNode;
+  staggerIndex?: number;
+  animateCountUp?: boolean;
 }
 
 const VALUE_TONE: Record<NonNullable<KpiCardProps['tone']>, string> = {
@@ -26,15 +33,34 @@ export function KpiCard({
   comparison,
   tone = 'neutral',
   icon,
+  staggerIndex = 0,
+  animateCountUp = true,
 }: KpiCardProps) {
+  const { pathname } = useLocation();
+  const [initialFirstVisit] = useState<boolean>(() => !wasRouteVisited(pathname));
+  const animatedValue = useCountUp(
+    value,
+    MOTION_DURATION_MS.kpiCountUp,
+    animateCountUp && initialFirstVisit,
+  );
+  const entranceClass = initialFirstVisit ? MOTION_VARIANTS.kpiEntrance : '';
+  const staggerStyle = initialFirstVisit ? buildStaggerStyle(staggerIndex) : undefined;
+
   return (
-    <div className="flex flex-col justify-between rounded-lg border border-[#E7E2DC] bg-white p-4 shadow-[0_1px_2px_rgba(32,33,36,0.04)] transition-colors duration-150 hover:border-[#D5CFC7]">
+    <div
+      style={staggerStyle}
+      className={`group flex flex-col justify-between rounded-lg border border-[#E7E2DC] bg-white p-4 shadow-[0_1px_2px_rgba(32,33,36,0.04)] ${CARD_HOVER_CLASS} ${entranceClass}`}
+    >
       <div className="flex items-start justify-between gap-2">
         <span className="text-[11px] font-medium tracking-wide text-[#687078] uppercase">{label}</span>
-        {icon && <span className="text-[#93999E]">{icon}</span>}
+        {icon && (
+          <span className="text-[#93999E] transition-colors duration-200 group-hover:text-[#E34234]">
+            {icon}
+          </span>
+        )}
       </div>
       <div className={`mt-2 text-2xl font-semibold tracking-tight tabular-nums ${VALUE_TONE[tone]}`}>
-        {value}
+        {animateCountUp ? animatedValue : value}
       </div>
       <div className="mt-2 space-y-1">
         {comparison && (

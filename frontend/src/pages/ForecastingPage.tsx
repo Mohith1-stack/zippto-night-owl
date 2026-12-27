@@ -23,6 +23,8 @@ import {
   ShieldAlert,
   TrendingUp,
 } from 'lucide-react';
+import { getChartAnimationProps } from '../animations/animationUtils';
+import { RevealSection } from '../components/motion/RevealSection';
 import { Badge } from '../components/ui/Badge';
 import { Card } from '../components/ui/Card';
 import { DataTable, type ColumnDef } from '../components/ui/DataTable';
@@ -279,6 +281,7 @@ export default function ForecastingPage() {
       {/* Top 6 KPI Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         <KpiCard
+          staggerIndex={0}
           label={`Forecast Orders (${fc.horizon_days}d)`}
           value={formatNumber(sum.total_forecast_orders_rounded)}
           comparison={`80% PI [${formatNumber(sum.pi_80_total_low)}, ${formatNumber(sum.pi_80_total_high)}]`}
@@ -287,6 +290,7 @@ export default function ForecastingPage() {
           icon={<TrendingUp className="h-4 w-4" />}
         />
         <KpiCard
+          staggerIndex={1}
           label="Expected Weekly Demand"
           value={formatNumber(sum.expected_weekly_orders, 1)}
           description={`${fc.horizon_days / 7} projected weeks`}
@@ -294,6 +298,7 @@ export default function ForecastingPage() {
           icon={<Calendar className="h-4 w-4" />}
         />
         <KpiCard
+          staggerIndex={2}
           label="Highest Demand City"
           value={sum.highest_demand_city}
           comparison={
@@ -305,11 +310,13 @@ export default function ForecastingPage() {
           icon={<MapPin className="h-4 w-4" />}
         />
         <KpiCard
+          staggerIndex={3}
           label="Avg Daily Night Demand"
           value={sum.avg_daily_orders.toFixed(1)}
           description="00:00–03:59 IST orders/day"
         />
         <KpiCard
+          staggerIndex={4}
           label="Selected Forecast Model"
           value={fc.selected_model === 'seasonal_naive' ? 'Seasonal Naive' : fc.selected_model}
           comparison={`MASE: ${sum.backtest_mase.toFixed(3)}`}
@@ -318,6 +325,7 @@ export default function ForecastingPage() {
           icon={<Cpu className="h-4 w-4" />}
         />
         <KpiCard
+          staggerIndex={5}
           label="Historical Backtest Error"
           value={`${sum.backtest_wape_pct.toFixed(2)}% WAPE`}
           comparison={`MAE: ${sum.backtest_mae.toFixed(2)} | RMSE: ${sum.backtest_rmse.toFixed(2)}`}
@@ -354,7 +362,7 @@ export default function ForecastingPage() {
                   stroke="#202124"
                   strokeWidth={2}
                   dot={false}
-                  isAnimationActive={false}
+                  {...getChartAnimationProps({ duration: 480, begin: 0 })}
                 />
                 <Line
                   type="monotone"
@@ -364,7 +372,7 @@ export default function ForecastingPage() {
                   strokeWidth={2.5}
                   strokeDasharray="5 3"
                   dot={false}
-                  isAnimationActive={false}
+                  {...getChartAnimationProps({ duration: 550, begin: 340 })}
                 />
               </LineChart>
             </ResponsiveContainer>
@@ -399,7 +407,7 @@ export default function ForecastingPage() {
                   name="95% Upper"
                   stroke="rgba(227,66,52,0.22)"
                   fill="rgba(227,66,52,0.08)"
-                  isAnimationActive={false}
+                  {...getChartAnimationProps({ duration: 520, begin: 200 })}
                 />
                 <Area
                   type="monotone"
@@ -407,7 +415,7 @@ export default function ForecastingPage() {
                   name="80% Upper"
                   stroke="rgba(227,66,52,0.45)"
                   fill="rgba(227,66,52,0.18)"
-                  isAnimationActive={false}
+                  {...getChartAnimationProps({ duration: 520, begin: 200 })}
                 />
                 <Line
                   type="monotone"
@@ -416,7 +424,7 @@ export default function ForecastingPage() {
                   stroke="rgba(227,66,52,0.3)"
                   strokeDasharray="3 3"
                   dot={false}
-                  isAnimationActive={false}
+                  {...getChartAnimationProps({ duration: 520, begin: 200 })}
                 />
                 <Line
                   type="monotone"
@@ -425,7 +433,7 @@ export default function ForecastingPage() {
                   stroke="rgba(227,66,52,0.5)"
                   strokeDasharray="2 2"
                   dot={false}
-                  isAnimationActive={false}
+                  {...getChartAnimationProps({ duration: 520, begin: 200 })}
                 />
                 <Line
                   type="monotone"
@@ -434,7 +442,7 @@ export default function ForecastingPage() {
                   stroke="#E34234"
                   strokeWidth={2.5}
                   dot={{ r: 2.5, fill: CHART_COLORS.accent }}
-                  isAnimationActive={false}
+                  {...getChartAnimationProps({ duration: 600, begin: 80 })}
                 />
               </ComposedChart>
             </ResponsiveContainer>
@@ -462,7 +470,7 @@ export default function ForecastingPage() {
                   dataKey="total_point_rounded"
                   radius={[5, 5, 0, 0]}
                   maxBarSize={48}
-                  isAnimationActive={false}
+                  {...getChartAnimationProps()}
                   onClick={(data) => {
                     const c = (data as { city?: string } | undefined)?.city;
                     if (c === 'Bengaluru' || c === 'Mumbai' || c === 'Gurugram' || c === 'Hyderabad') {
@@ -497,7 +505,7 @@ export default function ForecastingPage() {
                   contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 12 }}
                   formatter={(v) => [formatNumber(toScalarNumber(v), 1), 'Point Forecast']}
                 />
-                <Bar dataKey="point_forecast" fill={CHART_COLORS.accent} radius={[3, 3, 0, 0]} isAnimationActive={false} />
+                <Bar dataKey="point_forecast" fill={CHART_COLORS.accent} radius={[3, 3, 0, 0]} {...getChartAnimationProps()} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -517,8 +525,8 @@ export default function ForecastingPage() {
                   contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 12 }}
                 />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Bar dataKey="historical" name="Historical" fill="#202124" radius={[4, 4, 0, 0]} isAnimationActive={false} />
-                <Bar dataKey="forecast" name="Forecast" fill={CHART_COLORS.accent} radius={[4, 4, 0, 0]} isAnimationActive={false} />
+                <Bar dataKey="historical" name="Historical" fill="#202124" radius={[4, 4, 0, 0]} {...getChartAnimationProps()} />
+                <Bar dataKey="forecast" name="Forecast" fill={CHART_COLORS.accent} radius={[4, 4, 0, 0]} {...getChartAnimationProps()} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -545,7 +553,7 @@ export default function ForecastingPage() {
                   contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 12 }}
                   formatter={(v) => [`${toScalarNumber(v).toFixed(3)}%`, 'Out-of-Sample WAPE']}
                 />
-                <Bar dataKey="wape_pct" radius={[0, 5, 5, 0]} maxBarSize={26} isAnimationActive={false}>
+                <Bar dataKey="wape_pct" radius={[0, 5, 5, 0]} maxBarSize={26} {...getChartAnimationProps()}>
                   {perf.overall_comparison.map((m) => (
                     <Cell
                       key={m.model_name}
@@ -572,8 +580,8 @@ export default function ForecastingPage() {
                   contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 12 }}
                 />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Line type="monotone" dataKey="pi_95_width" name="95% Interval Width (Orders)" stroke={CHART_COLORS.warning} strokeWidth={2} dot={false} isAnimationActive={false} />
-                <Line type="monotone" dataKey="pi_80_width" name="80% Interval Width (Orders)" stroke={CHART_COLORS.accent} strokeWidth={2} dot={false} isAnimationActive={false} />
+                <Line type="monotone" dataKey="pi_95_width" name="95% Interval Width (Orders)" stroke={CHART_COLORS.warning} strokeWidth={2} dot={false} {...getChartAnimationProps()} />
+                <Line type="monotone" dataKey="pi_80_width" name="80% Interval Width (Orders)" stroke={CHART_COLORS.accent} strokeWidth={2} dot={false} {...getChartAnimationProps()} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -581,6 +589,7 @@ export default function ForecastingPage() {
       </div>
 
       {/* Backtesting Comparison Table */}
+      <RevealSection>
       <Card
         title="Out-of-Sample Rolling-Origin Backtest Leaderboard"
         subtitle={perf.selection_rationale}
@@ -591,6 +600,7 @@ export default function ForecastingPage() {
           rowKey={(r) => r.model_name}
         />
       </Card>
+      </RevealSection>
 
       {/* Assumptions, Diagnostics & Limitations */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">

@@ -14,6 +14,9 @@ import {
   YAxis,
 } from 'recharts';
 import { Building2, IndianRupee, Moon, ShoppingBag, TrendingDown, X } from 'lucide-react';
+import { getChartAnimationProps } from '../animations/animationUtils';
+import { MOTION_VARIANTS } from '../animations/variants';
+import { RevealSection } from '../components/motion/RevealSection';
 import { Badge } from '../components/ui/Badge';
 import { Card } from '../components/ui/Card';
 import { DataTable, type ColumnDef } from '../components/ui/DataTable';
@@ -219,6 +222,7 @@ export default function CityPerformancePage() {
       {/* KPI Strip */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <KpiCard
+          staggerIndex={0}
           label="Delivered Orders"
           value={formatNumber(summaryTotals.totalOrders)}
           description={filters.city ? `${filters.city} scope` : 'All 4 cities'}
@@ -226,18 +230,21 @@ export default function CityPerformancePage() {
           icon={<ShoppingBag className="h-4 w-4" />}
         />
         <KpiCard
+          staggerIndex={1}
           label="Net GMV"
           value={formatINRCompact(summaryTotals.totalNetGmv)}
           description={formatINR(summaryTotals.totalNetGmv)}
           icon={<IndianRupee className="h-4 w-4" />}
         />
         <KpiCard
+          staggerIndex={2}
           label="Blended AOV"
           value={formatINR(summaryTotals.aov, true)}
           description="Gross GMV / Delivered orders"
           icon={<Building2 className="h-4 w-4" />}
         />
         <KpiCard
+          staggerIndex={3}
           label="Night Contribution"
           value={formatINRCompact(summaryTotals.totalNightCm)}
           description={formatINR(summaryTotals.totalNightCm)}
@@ -245,6 +252,7 @@ export default function CityPerformancePage() {
           icon={<Moon className="h-4 w-4" />}
         />
         <KpiCard
+          staggerIndex={4}
           label="Night CM / Order"
           value={formatSignedINR(summaryTotals.nightCmPerOrder, true)}
           description="Includes eligible store-nights"
@@ -275,7 +283,7 @@ export default function CityPerformancePage() {
                   }}
                   formatter={(v) => [formatINR(toScalarNumber(v)), 'Net GMV']}
                 />
-                <Bar dataKey="net_gmv" radius={[6, 6, 0, 0]} maxBarSize={56} isAnimationActive={false}>
+                <Bar dataKey="net_gmv" radius={[6, 6, 0, 0]} maxBarSize={56} {...getChartAnimationProps()}>
                   {visibleCities.map((c) => (
                     <Cell key={c.city} fill={CITY_PALETTE[c.city] ?? CHART_COLORS.accent} />
                   ))}
@@ -302,7 +310,7 @@ export default function CityPerformancePage() {
                   }}
                   formatter={(v) => [formatSignedINR(toScalarNumber(v), true), 'Night CM / Order']}
                 />
-                <Bar dataKey="night_cm_per_order" radius={[6, 6, 0, 0]} maxBarSize={56} isAnimationActive={false}>
+                <Bar dataKey="night_cm_per_order" radius={[6, 6, 0, 0]} maxBarSize={56} {...getChartAnimationProps()}>
                   {visibleCities.map((c) => (
                     <Cell
                       key={c.city}
@@ -336,8 +344,8 @@ export default function CityPerformancePage() {
                   ]}
                 />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="day_cm_per_order" name="Day CM / Order" fill={CHART_COLORS.positive} radius={[4, 4, 0, 0]} maxBarSize={36} isAnimationActive={false} />
-                <Bar dataKey="night_cm_per_order" name="Night CM / Order" fill={CHART_COLORS.negative} radius={[4, 4, 0, 0]} maxBarSize={36} isAnimationActive={false} />
+                <Bar dataKey="day_cm_per_order" name="Day CM / Order" fill={CHART_COLORS.positive} radius={[4, 4, 0, 0]} maxBarSize={36} {...getChartAnimationProps()} />
+                <Bar dataKey="night_cm_per_order" name="Night CM / Order" fill={CHART_COLORS.negative} radius={[4, 4, 0, 0]} maxBarSize={36} {...getChartAnimationProps()} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -368,7 +376,7 @@ export default function CityPerformancePage() {
                       stroke={CITY_PALETTE[c] ?? CHART_COLORS.accent}
                       strokeWidth={2}
                       dot={false}
-                      isAnimationActive={false}
+                      {...getChartAnimationProps()}
                     />
                   ),
                 )}
@@ -393,7 +401,7 @@ export default function CityPerformancePage() {
                   }}
                   formatter={(v) => [formatPercent(toScalarNumber(v)), 'Refund Rate']}
                 />
-                <Bar dataKey="refund_rate_pct" fill={CHART_COLORS.warning} radius={[5, 5, 0, 0]} maxBarSize={48} isAnimationActive={false} />
+                <Bar dataKey="refund_rate_pct" fill={CHART_COLORS.warning} radius={[5, 5, 0, 0]} maxBarSize={48} {...getChartAnimationProps()} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -415,7 +423,7 @@ export default function CityPerformancePage() {
                   }}
                   formatter={(v) => [formatPercent(toScalarNumber(v)), 'On-Time %']}
                 />
-                <Bar dataKey="on_time_pct" fill={CHART_COLORS.cyan} radius={[5, 5, 0, 0]} maxBarSize={48} isAnimationActive={false} />
+                <Bar dataKey="on_time_pct" fill={CHART_COLORS.cyan} radius={[5, 5, 0, 0]} maxBarSize={48} {...getChartAnimationProps()} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -423,6 +431,7 @@ export default function CityPerformancePage() {
       </div>
 
       {/* Interactive Comparison Table */}
+      <RevealSection>
       <Card
         title="City Performance Comparison"
         subtitle="Click any city row to inspect its hourly metrics and weekly order trend below"
@@ -435,6 +444,7 @@ export default function CityPerformancePage() {
           onRowClick={(r) => setPickedCity(r.city)}
         />
       </Card>
+      </RevealSection>
 
       {/* City Drill-Down Detail View */}
       {selectedCity && (
@@ -460,7 +470,7 @@ export default function CityPerformancePage() {
           ) : detailQ.error && !activeDetailData ? (
             <ErrorState message={detailQ.error} onRetry={detailQ.refetch} />
           ) : activeDetailData ? (
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <div className={`grid grid-cols-1 gap-5 lg:grid-cols-2 ${MOTION_VARIANTS.emptyState}`}>
               <div className="rounded-lg border border-[#E7E2DC] bg-white p-4">
                 <h3 className="mb-3 text-xs font-semibold text-[#202124] uppercase">
                   {selectedCity} — Hourly Contribution Margin / Order (IST)
@@ -481,7 +491,7 @@ export default function CityPerformancePage() {
                         }}
                         formatter={(v) => [formatSignedINR(toScalarNumber(v), true), 'CM / Order']}
                       />
-                      <Bar dataKey="cm_per_order" radius={[3, 3, 0, 0]} isAnimationActive={false}>
+                      <Bar dataKey="cm_per_order" radius={[3, 3, 0, 0]} {...getChartAnimationProps()}>
                         {activeDetailData.by_hour.map((h) => (
                           <Cell
                             key={h.hour_key}
@@ -519,8 +529,8 @@ export default function CityPerformancePage() {
                         }}
                       />
                       <Legend wrapperStyle={{ fontSize: 12 }} />
-                      <Line type="monotone" dataKey="total_orders" name="Total Orders" stroke={CHART_COLORS.cyan} strokeWidth={2} isAnimationActive={false} />
-                      <Line type="monotone" dataKey="night_orders" name="Night Orders" stroke={CHART_COLORS.accent} strokeWidth={2} isAnimationActive={false} />
+                      <Line type="monotone" dataKey="total_orders" name="Total Orders" stroke={CHART_COLORS.cyan} strokeWidth={2} {...getChartAnimationProps()} />
+                      <Line type="monotone" dataKey="night_orders" name="Night Orders" stroke={CHART_COLORS.accent} strokeWidth={2} {...getChartAnimationProps()} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>

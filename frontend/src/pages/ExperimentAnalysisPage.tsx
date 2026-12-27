@@ -21,6 +21,7 @@ import {
   ShieldCheck,
   TrendingUp,
 } from 'lucide-react';
+import { getChartAnimationProps } from '../animations/animationUtils';
 import { Badge } from '../components/ui/Badge';
 import { Card } from '../components/ui/Card';
 import { DataTable, type ColumnDef } from '../components/ui/DataTable';
@@ -370,6 +371,7 @@ export default function ExperimentAnalysisPage() {
       {/* 6 Key Experiment Metrics (Explicitly separating Primary from Secondary) */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         <KpiCard
+          staggerIndex={0}
           label="PRIMARY: Night Orders / User"
           value={`+${prim.rel_lift_pct.toFixed(2)}%`}
           comparison={`Trt ${prim.treatment_mean.toFixed(4)} vs Ctrl ${prim.control_mean.toFixed(4)}`}
@@ -379,6 +381,7 @@ export default function ExperimentAnalysisPage() {
           icon={<TrendingUp className="h-4 w-4" />}
         />
         <KpiCard
+          staggerIndex={1}
           label="Night Conversion Rate"
           value={`+${conv.abs_diff_pp.toFixed(2)} pp`}
           comparison={`Trt ${convTrtPct.toFixed(2)}% vs Ctrl ${convCtrlPct.toFixed(2)}%`}
@@ -387,6 +390,7 @@ export default function ExperimentAnalysisPage() {
           period="Secondary ITT"
         />
         <KpiCard
+          staggerIndex={2}
           label="Conditional Night AOV"
           value={formatSignedINR(aov.abs_diff, true)}
           comparison={`Trt ${formatINR(aov.treatment_ratio, true)} vs Ctrl ${formatINR(aov.control_ratio, true)}`}
@@ -395,6 +399,7 @@ export default function ExperimentAnalysisPage() {
           period="Conditional"
         />
         <KpiCard
+          staggerIndex={3}
           label="ITT Gross GMV / User"
           value={`+${ittGmv.rel_lift_pct.toFixed(2)}%`}
           comparison={`Trt ${formatINR(ittGmv.treatment_mean, true)} vs Ctrl ${formatINR(ittGmv.control_mean, true)}`}
@@ -403,6 +408,7 @@ export default function ExperimentAnalysisPage() {
           period="Secondary ITT"
         />
         <KpiCard
+          staggerIndex={4}
           label="Var CM / Assigned User"
           value={formatSignedINR(vcmUser.abs_diff, true)}
           comparison={`Trt ${formatINR(vcmUser.treatment_mean, true)} vs Ctrl ${formatINR(vcmUser.control_mean, true)}`}
@@ -411,6 +417,7 @@ export default function ExperimentAnalysisPage() {
           period="Secondary ITT"
         />
         <KpiCard
+          staggerIndex={5}
           label="Var CM / Night Order"
           value={formatSignedINR(vcmOrd.abs_diff, true)}
           comparison={`Trt ${formatINR(vcmOrd.treatment_ratio, true)} vs Ctrl ${formatINR(vcmOrd.control_ratio, true)}`}
@@ -433,7 +440,7 @@ export default function ExperimentAnalysisPage() {
                   contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 12 }}
                   formatter={(v) => [`${toScalarNumber(v).toFixed(2)}%`, 'Conversion']}
                 />
-                <Bar dataKey="value" radius={[5, 5, 0, 0]} maxBarSize={56} isAnimationActive={false}>
+                <Bar dataKey="value" radius={[5, 5, 0, 0]} maxBarSize={56} {...getChartAnimationProps()}>
                   {groupPairs.conversion.map((d) => <Cell key={d.group} fill={d.fill} />)}
                 </Bar>
               </BarChart>
@@ -452,7 +459,7 @@ export default function ExperimentAnalysisPage() {
                   contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 12 }}
                   formatter={(v) => [toScalarNumber(v).toFixed(4), 'Orders / User']}
                 />
-                <Bar dataKey="value" radius={[5, 5, 0, 0]} maxBarSize={56} isAnimationActive={false}>
+                <Bar dataKey="value" radius={[5, 5, 0, 0]} maxBarSize={56} {...getChartAnimationProps()}>
                   {groupPairs.frequency.map((d) => <Cell key={d.group} fill={d.fill} />)}
                 </Bar>
               </BarChart>
@@ -471,7 +478,7 @@ export default function ExperimentAnalysisPage() {
                   contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 12 }}
                   formatter={(v) => [formatINR(toScalarNumber(v), true), 'Night AOV']}
                 />
-                <Bar dataKey="value" radius={[5, 5, 0, 0]} maxBarSize={56} isAnimationActive={false}>
+                <Bar dataKey="value" radius={[5, 5, 0, 0]} maxBarSize={56} {...getChartAnimationProps()}>
                   {groupPairs.aov.map((d) => <Cell key={d.group} fill={d.fill} />)}
                 </Bar>
               </BarChart>
@@ -490,7 +497,7 @@ export default function ExperimentAnalysisPage() {
                   contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 12 }}
                   formatter={(v) => [formatINR(toScalarNumber(v), true), 'Variable CM / User']}
                 />
-                <Bar dataKey="value" radius={[5, 5, 0, 0]} maxBarSize={56} isAnimationActive={false}>
+                <Bar dataKey="value" radius={[5, 5, 0, 0]} maxBarSize={56} {...getChartAnimationProps()}>
                   {groupPairs.vcm.map((d) => <Cell key={d.group} fill={d.fill} />)}
                 </Bar>
               </BarChart>
@@ -592,7 +599,7 @@ export default function ExperimentAnalysisPage() {
                   contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 12 }}
                   formatter={(v) => [toScalarNumber(v).toFixed(4), '|SMD|']}
                 />
-                <Bar dataKey="abs_smd" radius={[0, 4, 4, 0]} maxBarSize={24} isAnimationActive={false}>
+                <Bar dataKey="abs_smd" radius={[0, 4, 4, 0]} maxBarSize={24} {...getChartAnimationProps()}>
                   {rand.baseline_covariates.map((cov) => (
                     <Cell
                       key={cov.covariate}
@@ -633,7 +640,7 @@ export default function ExperimentAnalysisPage() {
                   stroke={CHART_COLORS.accent}
                   strokeWidth={2.5}
                   dot={{ r: 3.5 }}
-                  isAnimationActive={false}
+                  {...getChartAnimationProps()}
                 />
                 <Line
                   type="monotone"
@@ -642,7 +649,7 @@ export default function ExperimentAnalysisPage() {
                   stroke={CHART_COLORS.slate}
                   strokeWidth={2}
                   dot={{ r: 3 }}
-                  isAnimationActive={false}
+                  {...getChartAnimationProps()}
                 />
               </LineChart>
             </ResponsiveContainer>
@@ -664,7 +671,7 @@ export default function ExperimentAnalysisPage() {
                   contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 12 }}
                   formatter={(v) => [`${toScalarNumber(v).toFixed(2)}%`, 'Relative Lift']}
                 />
-                <Bar dataKey="rel_lift_pct" radius={[5, 5, 0, 0]} maxBarSize={42} isAnimationActive={false}>
+                <Bar dataKey="rel_lift_pct" radius={[5, 5, 0, 0]} maxBarSize={42} {...getChartAnimationProps()}>
                   {wk.weekly_effects.map((row) => (
                     <Cell
                       key={row.exp_week}

@@ -21,7 +21,7 @@ export function Card({
     <section
       className={`rounded-lg border border-[#E7E2DC] ${
         elevated ? 'bg-[#FFF4F1]' : 'bg-white shadow-[0_1px_2px_rgba(32,33,36,0.04)]'
-      } p-5 transition-colors duration-150 ${className}`}
+      } p-5 transition-[box-shadow,border-color] duration-200 ease-out hover:border-[#D5CFC7] hover:shadow-[0_4px_12px_rgba(32,33,36,0.04)] ${className}`}
     >
       {(title || subtitle || action) && (
         <header className="mb-4 flex flex-wrap items-start justify-between gap-3">

@@ -1,5 +1,6 @@
 import { Inbox } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { MOTION_VARIANTS } from '../../animations/variants';
 
 export function EmptyState({
   title = 'No matching records',
@@ -11,7 +12,7 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-lg border border-[#E7E2DC] bg-white p-8 text-center">
+    <div className={`flex flex-col items-center justify-center rounded-lg border border-[#E7E2DC] bg-white p-8 text-center ${MOTION_VARIANTS.emptyState}`}>
       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F1EEE9] text-[#687078]">
         <Inbox className="h-5 w-5" />
       </div>

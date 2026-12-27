@@ -12,6 +12,7 @@ import {
   YAxis,
 } from 'recharts';
 import { CheckCircle2, IndianRupee, Package, Store, Truck, AlertTriangle } from 'lucide-react';
+import { getChartAnimationProps } from '../animations/animationUtils';
 import { Badge } from '../components/ui/Badge';
 import { Card } from '../components/ui/Card';
 import { DataTable, type ColumnDef } from '../components/ui/DataTable';
@@ -345,6 +346,7 @@ export default function UnitEconomicsPage() {
       {activeFocus && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <KpiCard
+            staggerIndex={0}
             label={`${activeFocus.segment} Net Revenue`}
             value={formatINRCompact(activeFocus.net_revenue)}
             comparison={`GMV: ${formatINR(activeFocus.gmv)}`}
@@ -352,6 +354,7 @@ export default function UnitEconomicsPage() {
             icon={<IndianRupee className="h-4 w-4" />}
           />
           <KpiCard
+            staggerIndex={1}
             label={`${activeFocus.segment} Rider Cost / Ord`}
             value={formatINR(activeFocus.rider_cost_per_order, true)}
             comparison={`Total: ${formatINR(activeFocus.rider_costs)}`}
@@ -359,6 +362,7 @@ export default function UnitEconomicsPage() {
             icon={<Truck className="h-4 w-4" />}
           />
           <KpiCard
+            staggerIndex={2}
             label={`${activeFocus.segment} Discount Rate`}
             value={formatPercent(activeFocus.discount_pct_of_gmv)}
             comparison={`Discounts: ${formatINR(activeFocus.discounts)}`}
@@ -366,6 +370,7 @@ export default function UnitEconomicsPage() {
             icon={<Package className="h-4 w-4" />}
           />
           <KpiCard
+            staggerIndex={3}
             label="Night Fixed Store Costs"
             value={formatINR(ue.reconciliation.applicable_store_night_cost)}
             comparison={`${formatNumber(totalZeroOrderNights)} zero-order store-nights`}
@@ -374,6 +379,7 @@ export default function UnitEconomicsPage() {
             icon={<Store className="h-4 w-4" />}
           />
           <KpiCard
+            staggerIndex={4}
             label={`${activeFocus.segment} CM / Order`}
             value={formatSignedINR(activeFocus.contribution_margin_per_order, true)}
             comparison={`Total CM: ${formatINR(activeFocus.contribution_margin)}`}
@@ -466,7 +472,7 @@ export default function UnitEconomicsPage() {
                         return [formatSignedINR(payload?.actualValue ?? 0, false), payload?.step ?? ''];
                       }}
                     />
-                    <Bar dataKey="range" radius={[4, 4, 4, 4]} maxBarSize={48} isAnimationActive={false}>
+                    <Bar dataKey="range" radius={[4, 4, 4, 4]} maxBarSize={48} {...getChartAnimationProps()}>
                       {waterfallData.map((entry) => (
                         <Cell key={entry.step} fill={entry.fill} />
                       ))}
@@ -501,9 +507,9 @@ export default function UnitEconomicsPage() {
                   ]}
                 />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Bar dataKey="rider_per_order" name="Rider Cost / Ord" stackId="cost" fill={CHART_COLORS.accent} maxBarSize={68} isAnimationActive={false} />
-                <Bar dataKey="packaging_per_order" name="Packaging / Ord" stackId="cost" fill={CHART_COLORS.warning} maxBarSize={68} isAnimationActive={false} />
-                <Bar dataKey="store_per_order" name="Store Fixed / Ord" stackId="cost" fill={CHART_COLORS.negative} radius={[4, 4, 0, 0]} maxBarSize={68} isAnimationActive={false} />
+                <Bar dataKey="rider_per_order" name="Rider Cost / Ord" stackId="cost" fill={CHART_COLORS.accent} maxBarSize={68} {...getChartAnimationProps()} />
+                <Bar dataKey="packaging_per_order" name="Packaging / Ord" stackId="cost" fill={CHART_COLORS.warning} maxBarSize={68} {...getChartAnimationProps()} />
+                <Bar dataKey="store_per_order" name="Store Fixed / Ord" stackId="cost" fill={CHART_COLORS.negative} radius={[4, 4, 0, 0]} maxBarSize={68} {...getChartAnimationProps()} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -536,7 +542,7 @@ export default function UnitEconomicsPage() {
                   }}
                   formatter={(v) => [formatSignedINR(toScalarNumber(v), false), 'Total CM']}
                 />
-                <Bar dataKey="contribution_margin" radius={[4, 4, 0, 0]} isAnimationActive={false}>
+                <Bar dataKey="contribution_margin" radius={[4, 4, 0, 0]} {...getChartAnimationProps()}>
                   {ue.by_city.map((c) => (
                     <Cell
                       key={c.segment}
@@ -569,7 +575,7 @@ export default function UnitEconomicsPage() {
                   }}
                   formatter={(v) => [formatSignedINR(toScalarNumber(v), true), 'CM / Order']}
                 />
-                <Bar dataKey="contribution_margin_per_order" radius={[4, 4, 0, 0]} isAnimationActive={false}>
+                <Bar dataKey="contribution_margin_per_order" radius={[4, 4, 0, 0]} {...getChartAnimationProps()}>
                   {ue.by_hour_band.map((hb) => (
                     <Cell
                       key={hb.segment}

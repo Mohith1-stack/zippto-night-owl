@@ -9,6 +9,10 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
+import { SECONDARY_BUTTON_CLASS } from '../animations/transitions';
+import { MOTION_VARIANTS } from '../animations/variants';
+import { ExpandablePanel } from '../components/motion/ExpandablePanel';
+import { RevealSection } from '../components/motion/RevealSection';
 import { Badge } from '../components/ui/Badge';
 import { Card } from '../components/ui/Card';
 import { DataTable, type ColumnDef } from '../components/ui/DataTable';
@@ -118,43 +122,51 @@ export default function ReportsQualityPage() {
       {dq && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-8">
           <KpiCard
+            staggerIndex={0}
             label="Raw Orders"
             value={formatNumber(dq.raw_summary.raw_rows)}
             description="Original CSV rows"
           />
           <KpiCard
+            staggerIndex={1}
             label="Duplicates Removed"
             value={formatNumber(dq.raw_summary.duplicates_removed)}
             description="Exact + conflicting IDs"
             tone="warning"
           />
           <KpiCard
+            staggerIndex={2}
             label="Explicit UTC Rows"
             value={formatNumber(dq.raw_summary.explicit_utc_rows)}
             description="Converted to IST"
             tone="accent"
           />
           <KpiCard
+            staggerIndex={3}
             label="Cities Normalized"
             value={formatNumber(dq.raw_summary.city_normalization_count ?? 0)}
             description="13 forms -> 4 cities"
           />
           <KpiCard
+            staggerIndex={4}
             label="Test Orders Excluded"
             value={formatNumber(dq.raw_summary.test_orders_excluded ?? 0)}
             description="Flagged is_test=True"
           />
           <KpiCard
+            staggerIndex={5}
             label="Refund Records"
             value={formatNumber(dq.raw_summary.refund_records ?? 0)}
             description="Separated to fact_refunds"
           />
           <KpiCard
+            staggerIndex={6}
             label="Cancelled Orders"
             value={formatNumber(dq.raw_summary.cancelled_orders ?? 0)}
             description="Excluded from delivered"
           />
           <KpiCard
+            staggerIndex={7}
             label="Invalid Timestamps"
             value={formatNumber(dq.raw_summary.invalid_timestamp_count ?? 0)}
             description="Zero parse failures"
@@ -202,7 +214,7 @@ export default function ReportsQualityPage() {
                       <button
                         type="button"
                         onClick={() => toggleSql(q.question_number)}
-                        className="inline-flex items-center gap-1 rounded-md border border-[#E7E2DC] bg-[#FFFFFF] px-2.5 py-1 text-xs text-[#687078] hover:border-[#E34234] hover:text-[#202124]"
+                        className={`inline-flex items-center gap-1 rounded-md border border-[#E7E2DC] bg-[#FFFFFF] px-2.5 py-1 text-xs text-[#687078] hover:border-[#E34234] hover:text-[#202124] ${SECONDARY_BUTTON_CLASS}`}
                       >
                         {isOpen ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
                         {isOpen ? 'Hide SQL' : 'Inspect SQL'}
@@ -210,7 +222,7 @@ export default function ReportsQualityPage() {
                       <button
                         type="button"
                         onClick={() => void handleCopySql(q.question_number, q.sql_query)}
-                        className="inline-flex items-center gap-1 rounded-md border border-[#E7E2DC] bg-[#FFFFFF] px-2.5 py-1 text-xs text-[#687078] hover:border-[#E34234] hover:text-[#202124]"
+                        className={`inline-flex items-center gap-1 rounded-md border border-[#E7E2DC] bg-[#FFFFFF] px-2.5 py-1 text-xs text-[#687078] hover:border-[#E34234] hover:text-[#202124] ${SECONDARY_BUTTON_CLASS}`}
                       >
                         <Copy className="h-3.5 w-3.5" />
                         Copy SQL
@@ -219,13 +231,13 @@ export default function ReportsQualityPage() {
                   </div>
                 </div>
 
-                {isOpen && (
+                <ExpandablePanel open={isOpen}>
                   <div className="mt-3 rounded-md border border-[#E7E2DC] bg-[#FFFFFF] p-3">
                     <pre className="overflow-x-auto text-[11px] leading-relaxed font-mono text-[#687078]">
                       {q.sql_query}
                     </pre>
                   </div>
-                )}
+                </ExpandablePanel>
               </div>
             );
           })}
@@ -234,6 +246,7 @@ export default function ReportsQualityPage() {
 
       {/* Section B: Data Quality Funnel & Warehouse Load Audit */}
       {dq && (
+        <RevealSection>
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <Card
             title="Data Cleaning Pipeline Funnel"
@@ -261,9 +274,11 @@ export default function ReportsQualityPage() {
             />
           </Card>
         </div>
+        </RevealSection>
       )}
 
       {/* Documentation Reports */}
+      <RevealSection staggerIndex={1}>
       <Card
         title="Analytical Reports & Schemas"
         subtitle="Inspect verified analytical reports, data-quality logs, and database schemas"
@@ -291,6 +306,7 @@ export default function ReportsQualityPage() {
           ))}
         </div>
       </Card>
+      </RevealSection>
 
       {/* Document Viewer Modal */}
       {activeDoc && (
@@ -298,9 +314,9 @@ export default function ReportsQualityPage() {
           role="dialog"
           aria-modal="true"
           aria-label={activeDoc.title}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#202124]/50 p-4"
+          className={`fixed inset-0 z-50 flex items-center justify-center bg-[#202124]/50 p-4 ${MOTION_VARIANTS.modalBackdrop}`}
         >
-          <div className="flex max-h-[85vh] w-full max-w-4xl flex-col rounded-md border border-[#E7E2DC] bg-[#FFFFFF] shadow-2xl">
+          <div className={`flex max-h-[85vh] w-full max-w-4xl flex-col rounded-md border border-[#E7E2DC] bg-[#FFFFFF] shadow-2xl ${MOTION_VARIANTS.modalPanel}`}>
             <div className="flex items-center justify-between border-b border-[#E7E2DC] px-5 py-3.5">
               <div>
                 <h3 className="text-sm font-semibold text-[#202124]">{activeDoc.title}</h3>

@@ -1,5 +1,5 @@
 export function SkeletonBlock({ className = 'h-4 w-full' }: { className?: string }) {
-  return <div className={`animate-pulse rounded bg-[#F1EEE9] ${className}`} />;
+  return <div className={`zippto-skeleton-shimmer rounded bg-[#F1EEE9] ${className}`} />;
 }
 
 export function PageSkeleton({ cards = 4 }: { cards?: number }) {

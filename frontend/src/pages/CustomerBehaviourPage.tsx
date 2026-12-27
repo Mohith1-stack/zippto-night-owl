@@ -13,6 +13,11 @@ import {
   YAxis,
 } from 'recharts';
 import { Activity, AlertCircle, Layers, Moon, Repeat, Sun, Users } from 'lucide-react';
+import { getChartAnimationProps } from '../animations/animationUtils';
+import { STAGGER_CONFIG } from '../animations/motionConfig';
+import { buildStaggerStyle } from '../animations/transitions';
+import { MOTION_VARIANTS } from '../animations/variants';
+import { RevealSection } from '../components/motion/RevealSection';
 import { Badge } from '../components/ui/Badge';
 import { Card } from '../components/ui/Card';
 import { DataTable, type ColumnDef } from '../components/ui/DataTable';
@@ -205,6 +210,7 @@ export default function CustomerBehaviourPage() {
       {/* KPI Strip */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <KpiCard
+          staggerIndex={0}
           label="Total Assigned Customers"
           value={formatNumber(summary.total_customers)}
           description={filters.city ? `${filters.city} users (incl. 0-order)` : 'Full customer base'}
@@ -212,6 +218,7 @@ export default function CustomerBehaviourPage() {
           icon={<Users className="h-4 w-4" />}
         />
         <KpiCard
+          staggerIndex={1}
           label="Night Buyers (>=1 Order)"
           value={formatNumber(summary.night_customers)}
           comparison={`${((summary.night_customers / Math.max(1, summary.total_customers)) * 100).toFixed(1)}% penetration`}
@@ -220,6 +227,7 @@ export default function CustomerBehaviourPage() {
           icon={<Moon className="h-4 w-4" />}
         />
         <KpiCard
+          staggerIndex={2}
           label="Repeat Night Buyers (>=2)"
           value={formatNumber(summary.repeat_night_customers)}
           comparison={`One-time: ${formatNumber(summary.one_time_night_customers)}`}
@@ -227,6 +235,7 @@ export default function CustomerBehaviourPage() {
           icon={<Repeat className="h-4 w-4" />}
         />
         <KpiCard
+          staggerIndex={3}
           label="Night Repeat Rate"
           value={formatPercent(summary.night_repeat_rate_pct)}
           description="Repeat buyers / Night buyers"
@@ -234,6 +243,7 @@ export default function CustomerBehaviourPage() {
           icon={<Activity className="h-4 w-4" />}
         />
         <KpiCard
+          staggerIndex={4}
           label="Daytime Orders / Night Buyer"
           value={nightGroup ? nightGroup.daytime_orders_per_customer.toFixed(4) : '—'}
           comparison={nonNightGroup ? `Non-night: ${nonNightGroup.daytime_orders_per_customer.toFixed(4)}` : undefined}
@@ -243,6 +253,7 @@ export default function CustomerBehaviourPage() {
       </div>
 
       {/* Section 1: Day/Night Overlap Question */}
+      <RevealSection immediate>
       <Card
         title="Daytime Activity of Night vs Non-Night Customers"
         subtitle={ovData.causal_caveat}
@@ -275,7 +286,7 @@ export default function CustomerBehaviourPage() {
                       contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 12 }}
                       formatter={(v) => [formatNumber(toScalarNumber(v)), 'Customers']}
                     />
-                    <Bar dataKey="customers" radius={[4, 4, 0, 0]} maxBarSize={52} isAnimationActive={false}>
+                    <Bar dataKey="customers" radius={[4, 4, 0, 0]} maxBarSize={52} {...getChartAnimationProps()}>
                       {segData.channel_segments.map((s, idx) => (
                         <Cell key={s.segment} fill={SEGMENT_COLORS[idx % SEGMENT_COLORS.length]} />
                       ))}
@@ -305,7 +316,7 @@ export default function CustomerBehaviourPage() {
                       contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 12 }}
                       formatter={(v) => [formatINR(toScalarNumber(v)), 'Gross GMV']}
                     />
-                    <Bar dataKey="gmv" fill={CHART_COLORS.positive} radius={[4, 4, 0, 0]} maxBarSize={52} isAnimationActive={false} />
+                    <Bar dataKey="gmv" fill={CHART_COLORS.positive} radius={[4, 4, 0, 0]} maxBarSize={52} {...getChartAnimationProps()} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -313,6 +324,7 @@ export default function CustomerBehaviourPage() {
           </div>
         </div>
       </Card>
+      </RevealSection>
 
       {/* Section 2: Behavioural Segmentation Tables */}
       <Card
@@ -342,7 +354,7 @@ export default function CustomerBehaviourPage() {
                   innerRadius={52}
                   outerRadius={82}
                   paddingAngle={3}
-                  isAnimationActive={false}
+                  {...getChartAnimationProps()}
                 >
                   {repeatPie.map((entry) => (
                     <Cell key={entry.name} fill={entry.color} />
@@ -373,7 +385,7 @@ export default function CustomerBehaviourPage() {
                   contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 12 }}
                   formatter={(v) => [formatNumber(toScalarNumber(v)), 'Customers']}
                 />
-                <Bar dataKey="customers" fill={CHART_COLORS.accent} radius={[5, 5, 0, 0]} maxBarSize={56} isAnimationActive={false} />
+                <Bar dataKey="customers" fill={CHART_COLORS.accent} radius={[5, 5, 0, 0]} maxBarSize={56} {...getChartAnimationProps()} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -396,8 +408,8 @@ export default function CustomerBehaviourPage() {
                   contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 12 }}
                 />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="returning_night_customers" name="Returning Night" stackId="cust" fill={CHART_COLORS.positive} maxBarSize={44} isAnimationActive={false} />
-                <Bar dataKey="new_night_customers" name="New Night" stackId="cust" fill={CHART_COLORS.accent} radius={[4, 4, 0, 0]} maxBarSize={44} isAnimationActive={false} />
+                <Bar dataKey="returning_night_customers" name="Returning Night" stackId="cust" fill={CHART_COLORS.positive} maxBarSize={44} {...getChartAnimationProps()} />
+                <Bar dataKey="new_night_customers" name="New Night" stackId="cust" fill={CHART_COLORS.accent} radius={[4, 4, 0, 0]} maxBarSize={44} {...getChartAnimationProps()} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -417,8 +429,8 @@ export default function CustomerBehaviourPage() {
                   contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 12 }}
                 />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="cohort_size" name="Cohort Size" fill={CHART_COLORS.slate} radius={[4, 4, 0, 0]} maxBarSize={42} isAnimationActive={false} />
-                <Bar dataKey="reactivated_users" name="Reactivated Users" fill={CHART_COLORS.warning} radius={[4, 4, 0, 0]} maxBarSize={42} isAnimationActive={false} />
+                <Bar dataKey="cohort_size" name="Cohort Size" fill={CHART_COLORS.slate} radius={[4, 4, 0, 0]} maxBarSize={42} {...getChartAnimationProps()} />
+                <Bar dataKey="reactivated_users" name="Reactivated Users" fill={CHART_COLORS.warning} radius={[4, 4, 0, 0]} maxBarSize={42} {...getChartAnimationProps()} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -450,7 +462,7 @@ export default function CustomerBehaviourPage() {
                     <td className="px-3 py-2 text-right tabular-nums text-[#687078]">
                       {formatNumber(row.cohort_size)}
                     </td>
-                    {cohortMatrix.offsets.map((off) => {
+                    {cohortMatrix.offsets.map((off, cellIdx) => {
                       const pct = row.offsets[off];
                       if (pct === undefined) {
                         return (
@@ -463,8 +475,11 @@ export default function CustomerBehaviourPage() {
                       return (
                         <td
                           key={off}
-                          className="px-3 py-2 text-center font-medium tabular-nums text-[#202124] border border-[#FFFFFF]"
-                          style={{ backgroundColor: `rgba(227, 66, 52, ${alpha.toFixed(2)})` }}
+                          className={`px-3 py-2 text-center font-medium tabular-nums text-[#202124] border border-[#FFFFFF] ${MOTION_VARIANTS.heatmapCell}`}
+                          style={{
+                            ...buildStaggerStyle(cellIdx, STAGGER_CONFIG.heatmapStepMs, STAGGER_CONFIG.heatmapMaxMs),
+                            backgroundColor: `rgba(227, 66, 52, ${alpha.toFixed(2)})`,
+                          }}
                         >
                           {pct.toFixed(1)}%
                         </td>
@@ -511,7 +526,7 @@ export default function CustomerBehaviourPage() {
                       contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 12 }}
                       formatter={(v) => [formatNumber(toScalarNumber(v)), 'Buyers']}
                     />
-                    <Bar dataKey="customers" fill={CHART_COLORS.accent} radius={[4, 4, 0, 0]} maxBarSize={42} isAnimationActive={false} />
+                    <Bar dataKey="customers" fill={CHART_COLORS.accent} radius={[4, 4, 0, 0]} maxBarSize={42} {...getChartAnimationProps()} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -529,7 +544,7 @@ export default function CustomerBehaviourPage() {
                       contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 12 }}
                       formatter={(v) => [formatNumber(toScalarNumber(v)), 'Buyers']}
                     />
-                    <Bar dataKey="customers" fill={CHART_COLORS.slate} radius={[4, 4, 0, 0]} maxBarSize={44} isAnimationActive={false} />
+                    <Bar dataKey="customers" fill={CHART_COLORS.slate} radius={[4, 4, 0, 0]} maxBarSize={44} {...getChartAnimationProps()} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

@@ -15,6 +15,11 @@ import {
   YAxis,
 } from 'recharts';
 import { Clock, Moon, RotateCcw, Sun } from 'lucide-react';
+import { getChartAnimationProps } from '../animations/animationUtils';
+import { STAGGER_CONFIG } from '../animations/motionConfig';
+import { buildStaggerStyle } from '../animations/transitions';
+import { MOTION_VARIANTS } from '../animations/variants';
+import { RevealSection } from '../components/motion/RevealSection';
 import { Badge } from '../components/ui/Badge';
 import { Card } from '../components/ui/Card';
 import { ErrorState } from '../components/ui/ErrorState';
@@ -189,7 +194,7 @@ export default function NightDayPage() {
                   }}
                   formatter={(v) => [formatNumber(toScalarNumber(v)), 'Orders']}
                 />
-                <Bar dataKey="delivered_orders" radius={[4, 4, 0, 0]} isAnimationActive={false}>
+                <Bar dataKey="delivered_orders" radius={[4, 4, 0, 0]} {...getChartAnimationProps()}>
                   {hoursWithLabels.map((h) => (
                     <Cell
                       key={h.hour_key}
@@ -218,7 +223,7 @@ export default function NightDayPage() {
                   }}
                   formatter={(v) => [formatNumber(toScalarNumber(v)), 'Delivered Orders']}
                 />
-                <Bar dataKey="delivered_orders" radius={[6, 6, 0, 0]} maxBarSize={72} isAnimationActive={false}>
+                <Bar dataKey="delivered_orders" radius={[6, 6, 0, 0]} maxBarSize={72} {...getChartAnimationProps()}>
                   {ndQ.data.map((row) => (
                     <Cell
                       key={row.day_part}
@@ -251,7 +256,7 @@ export default function NightDayPage() {
                   }}
                   formatter={(v) => [formatINR(toScalarNumber(v), true), 'AOV']}
                 />
-                <Line type="monotone" dataKey="aov_gross_gmv" stroke={CHART_COLORS.accent} strokeWidth={2.5} dot={{ r: 2.5 }} isAnimationActive={false} />
+                <Line type="monotone" dataKey="aov_gross_gmv" stroke={CHART_COLORS.accent} strokeWidth={2.5} dot={{ r: 2.5 }} {...getChartAnimationProps()} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -275,7 +280,7 @@ export default function NightDayPage() {
                   }}
                   formatter={(v) => [formatSignedINR(toScalarNumber(v), true), 'CM / Order']}
                 />
-                <Bar dataKey="cm_per_order" radius={[4, 4, 0, 0]} isAnimationActive={false}>
+                <Bar dataKey="cm_per_order" radius={[4, 4, 0, 0]} {...getChartAnimationProps()}>
                   {hoursWithLabels.map((h) => (
                     <Cell
                       key={h.hour_key}
@@ -305,7 +310,7 @@ export default function NightDayPage() {
                   }}
                   formatter={(v) => [formatPercent(toScalarNumber(v)), 'On-Time %']}
                 />
-                <Line type="monotone" dataKey="on_time_pct" stroke={CHART_COLORS.positive} strokeWidth={2.5} dot={{ r: 2.5 }} isAnimationActive={false} />
+                <Line type="monotone" dataKey="on_time_pct" stroke={CHART_COLORS.positive} strokeWidth={2.5} dot={{ r: 2.5 }} {...getChartAnimationProps()} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -328,7 +333,7 @@ export default function NightDayPage() {
                   }}
                   formatter={(v) => [formatPercent(toScalarNumber(v)), 'Refund Rate']}
                 />
-                <Line type="monotone" dataKey="refund_rate_pct" stroke={CHART_COLORS.warning} strokeWidth={2.5} dot={{ r: 2.5 }} isAnimationActive={false} />
+                <Line type="monotone" dataKey="refund_rate_pct" stroke={CHART_COLORS.warning} strokeWidth={2.5} dot={{ r: 2.5 }} {...getChartAnimationProps()} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -336,6 +341,7 @@ export default function NightDayPage() {
       </div>
 
       {/* 7. Weekly Night Demand Trend */}
+      <RevealSection>
       <Card title="Weekly Night Demand Trend" subtitle="Weekly night order volume vs daytime orders">
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
@@ -352,14 +358,16 @@ export default function NightDayPage() {
                 }}
               />
               <Legend wrapperStyle={{ fontSize: 12 }} />
-              <Line type="monotone" dataKey="night_orders" name="Night Orders" stroke={CHART_COLORS.accent} strokeWidth={2.5} isAnimationActive={false} />
-              <Line type="monotone" dataKey="day_orders" name="Day Orders" stroke={CHART_COLORS.cyan} strokeWidth={2} isAnimationActive={false} />
+              <Line type="monotone" dataKey="night_orders" name="Night Orders" stroke={CHART_COLORS.accent} strokeWidth={2.5} {...getChartAnimationProps()} />
+              <Line type="monotone" dataKey="day_orders" name="Day Orders" stroke={CHART_COLORS.cyan} strokeWidth={2} {...getChartAnimationProps()} />
             </LineChart>
           </ResponsiveContainer>
         </div>
       </Card>
+      </RevealSection>
 
       {/* Hourly Heatmap Matrix */}
+      <RevealSection staggerIndex={1}>
       <Card
         title="24-Hour Operational Intensity Heatmap (IST)"
         subtitle="Explicit 00:00 and 04:00 IST Night Owl boundary shown across all operational metrics"
@@ -379,7 +387,7 @@ export default function NightDayPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E7E2DC]">
-              {hoursWithLabels.map((h) => {
+              {hoursWithLabels.map((h, idx) => {
                 const isNight = h.day_part === 'Night';
                 const boundaryMark =
                   h.hour_key === 0
@@ -410,8 +418,11 @@ export default function NightDayPage() {
                       <Badge tone={isNight ? 'accent' : 'neutral'}>{h.day_part}</Badge>
                     </td>
                     <td
-                      className="px-3 py-2 text-right font-medium text-[#202124] tabular-nums"
-                      style={{ backgroundColor: heatColor(h.delivered_orders / maxOrders, true) }}
+                      className={`px-3 py-2 text-right font-medium text-[#202124] tabular-nums ${MOTION_VARIANTS.heatmapCell}`}
+                      style={{
+                        ...buildStaggerStyle(idx, STAGGER_CONFIG.heatmapStepMs, STAGGER_CONFIG.heatmapMaxMs),
+                        backgroundColor: heatColor(h.delivered_orders / maxOrders, true),
+                      }}
                     >
                       {formatNumber(h.delivered_orders)}
                     </td>
@@ -444,6 +455,7 @@ export default function NightDayPage() {
           </table>
         </div>
       </Card>
+      </RevealSection>
     </div>
   );
 }
