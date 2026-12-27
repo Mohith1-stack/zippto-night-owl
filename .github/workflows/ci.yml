@@ -41,6 +41,14 @@ jobs:
               assert "file:///C:" not in txt and "file:///c:" not in txt, f"Local file URI leaked in {md}"
           print("SQL and hygiene checks passed.")
           EOF
+      - name: Download public analysis dataset
+        working-directory: .
+        run: |
+          python scripts/download_dataset.py
+
+      - name: Generate processed analytical datasets
+        run: |
+          python scripts/run_phase1.py
 
       - name: Run complete backend test suite
         env:
