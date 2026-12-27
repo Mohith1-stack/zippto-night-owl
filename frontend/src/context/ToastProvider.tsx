@@ -9,10 +9,10 @@ interface ToastItem {
 }
 
 const TONE_STYLES: Record<ToastTone, string> = {
-  info: 'border-[#8B7CFF]/40 bg-[#172238] text-slate-100',
-  success: 'border-[#22C55E]/40 bg-[#11241E] text-[#22C55E]',
-  warning: 'border-[#FBBF24]/40 bg-[#251E10] text-[#FBBF24]',
-  error: 'border-[#F87171]/40 bg-[#261419] text-[#F87171]',
+  info: 'border-[#E34234]/30 bg-white text-[#202124]',
+  success: 'border-[#16835D]/35 bg-[#ECFDF5] text-[#16835D]',
+  warning: 'border-[#C78727]/35 bg-[#FEF8EE] text-[#9A6311]',
+  error: 'border-[#B83225]/35 bg-[#FCEAE7] text-[#922B21]',
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -49,14 +49,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           return (
             <div
               key={t.id}
-              className={`pointer-events-auto flex items-center gap-2.5 rounded-lg border px-3.5 py-2.5 text-sm shadow-lg ${TONE_STYLES[t.tone]}`}
+              className={`pointer-events-auto flex items-center gap-2.5 rounded-md border px-3.5 py-2.5 text-sm shadow-md ${TONE_STYLES[t.tone]}`}
             >
               <Icon className="h-4 w-4 shrink-0" />
-              <span className="text-slate-100">{t.message}</span>
+              <span className="text-[#202124]">{t.message}</span>
               <button
                 type="button"
                 onClick={() => dismiss(t.id)}
-                className="ml-1 rounded p-0.5 text-slate-400 hover:bg-white/5 hover:text-slate-200"
+                className="ml-1 rounded p-0.5 text-[#687078] hover:bg-[#F1EEE9] hover:text-[#202124]"
                 aria-label="Dismiss notification"
               >
                 <X className="h-3.5 w-3.5" />

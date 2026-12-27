@@ -12,18 +12,18 @@ export function ErrorState({
   return (
     <div
       role="alert"
-      className="flex flex-col items-center justify-center rounded-xl border border-[#F87171]/35 bg-[#111A2B] p-8 text-center"
+      className="flex flex-col items-center justify-center rounded-lg border border-[#B83225]/30 bg-white p-8 text-center"
     >
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F87171]/15 text-[#F87171]">
+      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FCEAE7] text-[#B83225]">
         <AlertTriangle className="h-5 w-5" />
       </div>
-      <h3 className="mt-3 text-sm font-semibold text-slate-100">{title}</h3>
-      <p className="mt-1 max-w-md text-xs text-slate-400">{message}</p>
+      <h3 className="mt-3 text-sm font-semibold text-[#202124]">{title}</h3>
+      <p className="mt-1 max-w-md text-xs text-[#687078]">{message}</p>
       {onRetry && (
         <button
           type="button"
           onClick={onRetry}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-[#243149] bg-[#172238] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-[#8B7CFF] hover:text-white"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-[#E7E2DC] bg-white px-3 py-1.5 text-xs font-medium text-[#202124] transition-colors hover:border-[#E34234] hover:text-[#E34234]"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           Retry query

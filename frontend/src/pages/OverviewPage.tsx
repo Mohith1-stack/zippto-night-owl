@@ -119,8 +119,8 @@ export default function OverviewPage() {
   const expWk = expWkQ.data;
 
   const sharePie = [
-    { name: 'Night (00:00-03:59)', value: ov.night_orders, color: CHART_COLORS.accent },
-    { name: 'Day (04:00-23:59)', value: ov.day_orders, color: CHART_COLORS.cyan },
+    { name: 'Night (00:00-03:59)', value: ov.night_orders, color: CHART_COLORS.vermilion },
+    { name: 'Day (04:00-23:59)', value: ov.day_orders, color: CHART_COLORS.slate },
   ];
 
   const nightLossMaking = nightSegment ? nightSegment.contribution_margin_per_order < 0 : false;
@@ -135,10 +135,10 @@ export default function OverviewPage() {
     <div className="space-y-6">
       {/* Top Business Verdict Banner */}
       <div
-        className={`flex flex-col justify-between gap-4 rounded-xl border p-4 sm:flex-row sm:items-center ${
+        className={`flex flex-col justify-between gap-4 rounded-lg border p-4 sm:flex-row sm:items-center ${
           nightLossMaking
-            ? 'border-[#F87171]/35 bg-[#191420]'
-            : 'border-[#22C55E]/35 bg-[#10201D]'
+            ? 'border-[#E34234]/25 bg-[#FFF4F1]'
+            : 'border-[#16835D]/25 bg-[#ECFDF5]'
         }`}
       >
         <div className="space-y-1">
@@ -146,19 +146,19 @@ export default function OverviewPage() {
             <Badge tone={nightLossMaking ? 'negative' : 'positive'}>
               {nightLossMaking ? 'NIGHT OPERATIONS MARGIN-NEGATIVE' : 'NIGHT OPERATIONS MARGIN-POSITIVE'}
             </Badge>
-            <span className="text-xs text-slate-400">
+            <span className="text-xs text-[#687078]">
               Scope: {filters.city || 'All 4 Cities'} · {periodSummaryLabel}
             </span>
           </div>
-          <p className="text-sm font-medium text-slate-100">
+          <p className="text-sm font-medium text-[#202124]">
             {nightSegment ? (
               <>
                 Night orders (00:00–03:59 IST) generate{' '}
-                <span className={nightSegment.contribution_margin_per_order < 0 ? 'text-[#F87171] font-semibold' : 'text-[#22C55E] font-semibold'}>
+                <span className={nightSegment.contribution_margin_per_order < 0 ? 'text-[#B83225] font-semibold' : 'text-[#16835D] font-semibold'}>
                   {formatSignedINR(nightSegment.contribution_margin_per_order, true)}/order
                 </span>{' '}
                 ({formatINR(nightSegment.contribution_margin)} total) vs Day orders at{' '}
-                <span className="text-[#22C55E] font-semibold">
+                <span className="text-[#16835D] font-semibold">
                   {daySegment ? `${formatSignedINR(daySegment.contribution_margin_per_order, true)}/order` : '—'}
                 </span>
                 .
@@ -169,11 +169,11 @@ export default function OverviewPage() {
           </p>
         </div>
         {exp && (
-          <div className="shrink-0 rounded-lg border border-[#243149] bg-[#111A2B] px-3.5 py-2 text-xs">
-            <div className="text-slate-400">Free-Delivery Experiment</div>
-            <div className="mt-0.5 font-semibold text-slate-100 tabular-nums">
+          <div className="shrink-0 rounded-md border border-[#E7E2DC] bg-white px-3.5 py-2 text-xs">
+            <div className="text-[#687078]">Free-Delivery Experiment</div>
+            <div className="mt-0.5 font-semibold text-[#202124] tabular-nums">
               +{exp.primary_outcome.rel_lift_pct.toFixed(2)}% frequency lift ·{' '}
-              <span className={exp.secondary_outcomes.variable_cm_per_user.abs_diff < 0 ? 'text-[#F87171]' : 'text-[#22C55E]'}>
+              <span className={exp.secondary_outcomes.variable_cm_per_user.abs_diff < 0 ? 'text-[#B83225]' : 'text-[#16835D]'}>
                 {formatSignedINR(exp.secondary_outcomes.variable_cm_per_user.abs_diff, true)} var CM/user
               </span>
             </div>
@@ -252,7 +252,7 @@ export default function OverviewPage() {
                 <CartesianGrid stroke={CHART_COLORS.grid} strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="day_part" stroke={CHART_COLORS.axis} fontSize={12} />
                 <YAxis stroke={CHART_COLORS.axis} fontSize={11} tickFormatter={(v) => `₹${v}`} />
-                <ReferenceLine y={0} stroke="#475569" />
+                <ReferenceLine y={0} stroke="#D5CFC7" />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: CHART_COLORS.tooltipBg,
@@ -280,16 +280,16 @@ export default function OverviewPage() {
           </div>
           <div className="mt-3 grid grid-cols-2 gap-3 text-xs">
             {ndData.map((seg) => (
-              <div key={seg.day_part} className="rounded-lg border border-[#243149] bg-[#0B1220] p-3">
-                <div className="text-slate-400">{seg.day_part} Segment Total CM</div>
+              <div key={seg.day_part} className="rounded-md border border-[#E7E2DC] bg-[#F8F6F2] p-3">
+                <div className="text-[#687078]">{seg.day_part} Segment Total CM</div>
                 <div
                   className={`mt-0.5 text-sm font-semibold tabular-nums ${
-                    seg.contribution_margin >= 0 ? 'text-[#22C55E]' : 'text-[#F87171]'
+                    seg.contribution_margin >= 0 ? 'text-[#16835D]' : 'text-[#B83225]'
                   }`}
                 >
                   {formatINR(seg.contribution_margin)}
                 </div>
-                <div className="mt-0.5 text-[11px] text-slate-400">
+                <div className="mt-0.5 text-[11px] text-[#687078]">
                   {formatNumber(seg.delivered_orders)} orders · {formatSignedINR(seg.contribution_margin_per_order, true)}/order
                 </div>
               </div>
@@ -491,7 +491,7 @@ export default function OverviewPage() {
                   fontSize={11}
                   tickFormatter={(v) => `₹${(Number(v) / 1e5).toFixed(1)}L`}
                 />
-                <ReferenceLine yAxisId="right" y={0} stroke="#475569" strokeDasharray="3 3" />
+                <ReferenceLine yAxisId="right" y={0} stroke="#D5CFC7" strokeDasharray="3 3" />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: CHART_COLORS.tooltipBg,
@@ -525,80 +525,80 @@ export default function OverviewPage() {
         elevated
       >
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 text-xs">
-          <div className="rounded-lg border border-[#243149] bg-[#111A2B] p-4 space-y-1">
-            <div className="font-semibold text-slate-300">Night vs Day Unit Economics</div>
-            <div className="text-sm font-semibold tabular-nums text-[#F87171]">
+          <div className="rounded-md border border-[#E7E2DC] bg-white p-4 space-y-1">
+            <div className="font-semibold text-[#202124]">Night vs Day Unit Economics</div>
+            <div className="text-sm font-semibold tabular-nums text-[#B83225]">
               Night CM/order: {nightSegment ? formatSignedINR(nightSegment.contribution_margin_per_order, true) : '—'}
             </div>
-            <p className="text-slate-400">
+            <p className="text-[#687078]">
               Compared against Day CM/order of{' '}
-              <span className="text-[#22C55E] font-medium">
+              <span className="text-[#16835D] font-medium">
                 {daySegment ? formatSignedINR(daySegment.contribution_margin_per_order, true) : '—'}
               </span>
               . Fixed store overhead (₹2,300/store-night) and ₹58/order night rider payouts offset gross margin.
             </p>
           </div>
 
-          <div className="rounded-lg border border-[#243149] bg-[#111A2B] p-4 space-y-1">
-            <div className="font-semibold text-slate-300">Worst City by Night Margin</div>
-            <div className="text-sm font-semibold tabular-nums text-[#F87171]">
+          <div className="rounded-md border border-[#E7E2DC] bg-white p-4 space-y-1">
+            <div className="font-semibold text-[#202124]">Worst City by Night Margin</div>
+            <div className="text-sm font-semibold tabular-nums text-[#B83225]">
               {worstNightCity
                 ? `${worstNightCity.city}: ${formatSignedINR(worstNightCity.night_cm_per_order, true)}/order`
                 : '—'}
             </div>
-            <p className="text-slate-400">
+            <p className="text-[#687078]">
               {worstNightCity
                 ? `Total night CM of ${formatINR(worstNightCity.night_contribution_margin)} across ${formatNumber(worstNightCity.night_orders)} night orders due to low store utilization.`
                 : 'No city breakdown available.'}
             </p>
           </div>
 
-          <div className="rounded-lg border border-[#243149] bg-[#111A2B] p-4 space-y-1">
-            <div className="font-semibold text-slate-300">Night Order Share &amp; Margin</div>
-            <div className="text-sm font-semibold tabular-nums text-[#8B7CFF]">
+          <div className="rounded-md border border-[#E7E2DC] bg-white p-4 space-y-1">
+            <div className="font-semibold text-[#202124]">Night Order Share &amp; Margin</div>
+            <div className="text-sm font-semibold tabular-nums text-[#E34234]">
               {formatPercent(ov.night_share_pct)} night share · {formatPercent(ov.night_repeat_rate_pct)} repeat
             </div>
-            <p className="text-slate-400">
+            <p className="text-[#687078]">
               Night orders account for {formatPercent(ov.night_share_pct)} of delivered volume; {formatPercent(ov.night_repeat_rate_pct)} of night buyers placed 2+ night orders.
             </p>
           </div>
 
-          <div className="rounded-lg border border-[#243149] bg-[#111A2B] p-4 space-y-1">
-            <div className="font-semibold text-slate-300">Free-Delivery Frequency Lift</div>
-            <div className="text-sm font-semibold tabular-nums text-[#22C55E]">
+          <div className="rounded-md border border-[#E7E2DC] bg-white p-4 space-y-1">
+            <div className="font-semibold text-[#202124]">Free-Delivery Frequency Lift</div>
+            <div className="text-sm font-semibold tabular-nums text-[#16835D]">
               {exp
                 ? `+${exp.primary_outcome.rel_lift_pct.toFixed(2)}% (p = ${formatPValue(exp.primary_outcome.permutation_p_value)})`
                 : 'Loading...'}
             </div>
-            <p className="text-slate-400">
+            <p className="text-[#687078]">
               {exp
                 ? `95% CI: [${exp.primary_outcome.rel_ci_95_low.toFixed(2)}%, ${exp.primary_outcome.rel_ci_95_high.toFixed(2)}%]. Treatment ${exp.primary_outcome.treatment_mean.toFixed(4)} vs Control ${exp.primary_outcome.control_mean.toFixed(4)} orders/user.`
                 : 'Checking randomized experiment readout.'}
             </p>
           </div>
 
-          <div className="rounded-lg border border-[#243149] bg-[#111A2B] p-4 space-y-1">
-            <div className="font-semibold text-slate-300">Experiment Margin Impact</div>
-            <div className="text-sm font-semibold tabular-nums text-[#F87171]">
+          <div className="rounded-md border border-[#E7E2DC] bg-white p-4 space-y-1">
+            <div className="font-semibold text-[#202124]">Experiment Margin Impact</div>
+            <div className="text-sm font-semibold tabular-nums text-[#B83225]">
               {exp
                 ? `${formatSignedINR(exp.secondary_outcomes.variable_cm_per_user.abs_diff, true)} variable CM / assigned user`
                 : 'Loading...'}
             </div>
-            <p className="text-slate-400">
+            <p className="text-[#687078]">
               {exp
                 ? `95% CI: [${formatSignedINR(exp.secondary_outcomes.variable_cm_per_user.ci_95_low, true)}, ${formatSignedINR(exp.secondary_outcomes.variable_cm_per_user.ci_95_high, true)}], p = ${formatPValue(exp.secondary_outcomes.variable_cm_per_user.p_value)}. Waiving fees lowered variable margin per order.`
                 : 'Calculating variable contribution difference.'}
             </p>
           </div>
 
-          <div className="rounded-lg border border-[#243149] bg-[#111A2B] p-4 space-y-1">
-            <div className="font-semibold text-slate-300">Novelty Decay Over 8 Weeks</div>
-            <div className="text-sm font-semibold tabular-nums text-[#FBBF24]">
+          <div className="rounded-md border border-[#E7E2DC] bg-white p-4 space-y-1">
+            <div className="font-semibold text-[#202124]">Novelty Decay Over 8 Weeks</div>
+            <div className="text-sm font-semibold tabular-nums text-[#C78727]">
               {expWk
                 ? `Wk 1-2 lift +${expWk.early_vs_late_comparison.early_wks_1_2_orders_per_user_lift.toFixed(4)} -> Wk 7-8 ${expWk.early_vs_late_comparison.late_wks_7_8_orders_per_user_lift.toFixed(4)}`
                 : 'Loading...'}
             </div>
-            <p className="text-slate-400">
+            <p className="text-[#687078]">
               {expWk
                 ? `Joint Treatment x Week Wald p = ${formatPValue(expWk.interaction_model_clustered.joint_wald_p_value)} (linear slope p = ${formatPValue(expWk.linear_decay_model_clustered.treat_x_week_p_value)}).`
                 : 'Evaluating weekly Treatment x Week interactions.'}

@@ -57,49 +57,49 @@ function buildWaterfallData(row: EconRow): WaterfallBar[] {
       step: 'Goods Margin (22%)',
       range: [0, grossGoodsMargin],
       actualValue: grossGoodsMargin,
-      fill: CHART_COLORS.cyan,
+      fill: CHART_COLORS.slate,
     },
     {
       step: 'Discount Drag (22%)',
       range: makeRange(grossGoodsMargin, row.gross_profit),
       actualValue: discountMarginDrag,
-      fill: CHART_COLORS.warning,
+      fill: CHART_COLORS.vermilionDeep,
     },
     {
       step: 'Delivery Fee Rev',
       range: makeRange(row.gross_profit, netRev),
       actualValue: row.delivery_fee_revenue,
-      fill: CHART_COLORS.accent,
+      fill: CHART_COLORS.positive,
     },
     {
       step: 'Net Revenue',
       range: [0, netRev],
       actualValue: netRev,
-      fill: '#60A5FA',
+      fill: CHART_COLORS.charcoal,
     },
     {
       step: 'Rider Costs',
       range: makeRange(netRev, afterRider),
       actualValue: -row.rider_costs,
-      fill: CHART_COLORS.negative,
+      fill: CHART_COLORS.vermilion,
     },
     {
       step: 'Packaging Costs',
       range: makeRange(afterRider, afterPkg),
       actualValue: -row.packaging_costs,
-      fill: '#FB7185',
+      fill: CHART_COLORS.warning,
     },
     {
       step: 'Night Store Fixed',
       range: makeRange(afterPkg, finalCm),
       actualValue: -row.night_store_costs,
-      fill: '#EF4444',
+      fill: CHART_COLORS.vermilionDark,
     },
     {
       step: 'Contribution Margin',
       range: [Math.min(0, finalCm), Math.max(0, finalCm)],
       actualValue: finalCm,
-      fill: finalCm >= 0 ? CHART_COLORS.positive : CHART_COLORS.negative,
+      fill: finalCm >= 0 ? CHART_COLORS.positive : CHART_COLORS.vermilion,
     },
   ];
 }
@@ -143,7 +143,7 @@ export default function UnitEconomicsPage() {
         key: 'segment',
         header: 'Segment',
         sortValue: (r) => r.segment,
-        render: (r) => <span className="font-semibold text-slate-100">{r.segment}</span>,
+        render: (r) => <span className="font-semibold text-[#202124]">{r.segment}</span>,
       },
       {
         key: 'delivered_orders',
@@ -185,7 +185,7 @@ export default function UnitEconomicsPage() {
         header: 'Net Revenue',
         align: 'right',
         sortValue: (r) => r.net_revenue,
-        render: (r) => <span className="font-medium text-slate-100">{formatINR(r.net_revenue)}</span>,
+        render: (r) => <span className="font-medium text-[#202124]">{formatINR(r.net_revenue)}</span>,
       },
       {
         key: 'rider_costs',
@@ -214,7 +214,7 @@ export default function UnitEconomicsPage() {
         align: 'right',
         sortValue: (r) => r.contribution_margin,
         render: (r) => (
-          <span className={`font-semibold ${r.contribution_margin < 0 ? 'text-[#F87171]' : 'text-[#22C55E]'}`}>
+          <span className={`font-semibold ${r.contribution_margin < 0 ? 'text-[#B83225]' : 'text-[#16835D]'}`}>
             {formatSignedINR(r.contribution_margin, false)}
           </span>
         ),
@@ -228,8 +228,8 @@ export default function UnitEconomicsPage() {
           <span
             className={`inline-flex rounded px-1.5 py-0.5 font-semibold ${
               r.contribution_margin_per_order < 0
-                ? 'bg-[#F87171]/15 text-[#F87171]'
-                : 'bg-[#22C55E]/15 text-[#22C55E]'
+                ? 'bg-[#FCEAE7] text-[#922B21]'
+                : 'bg-[#ECFDF5] text-[#16835D]'
             }`}
           >
             {formatSignedINR(r.contribution_margin_per_order, true)}
@@ -246,7 +246,7 @@ export default function UnitEconomicsPage() {
         key: 'city',
         header: 'City',
         sortValue: (r) => r.city,
-        render: (r) => <span className="font-semibold text-slate-100">{r.city}</span>,
+        render: (r) => <span className="font-semibold text-[#202124]">{r.city}</span>,
       },
       {
         key: 'stores_count',
@@ -268,7 +268,7 @@ export default function UnitEconomicsPage() {
         align: 'right',
         sortValue: (r) => r.zero_order_nights,
         render: (r) => (
-          <span className={r.zero_order_nights > 0 ? 'font-semibold text-[#FBBF24]' : 'text-slate-300'}>
+          <span className={r.zero_order_nights > 0 ? 'font-semibold text-[#C78727]' : 'text-[#687078]'}>
             {formatNumber(r.zero_order_nights)}
           </span>
         ),
@@ -299,7 +299,7 @@ export default function UnitEconomicsPage() {
         header: 'Fixed Cost / Order',
         align: 'right',
         sortValue: (r) => r.fixed_cost_per_order,
-        render: (r) => <span className="text-[#F87171] font-medium">{formatINR(r.fixed_cost_per_order, true)}</span>,
+        render: (r) => <span className="text-[#B83225] font-medium">{formatINR(r.fixed_cost_per_order, true)}</span>,
       },
     ],
     [],
@@ -320,7 +320,7 @@ export default function UnitEconomicsPage() {
   return (
     <div className="space-y-6">
       {/* Reconciliation & Formula Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#243149] bg-[#111A2B] px-4 py-3 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E7E2DC] bg-white px-4 py-3 text-xs">
         <div className="flex flex-wrap items-center gap-2">
           {ue.reconciliation.reconciled ? (
             <Badge tone="positive">
@@ -333,12 +333,12 @@ export default function UnitEconomicsPage() {
               Filtered Scope Store-Cost Notice
             </Badge>
           )}
-          <span className="text-slate-300">
+          <span className="text-[#687078]">
             Net Revenue = 22% × (GMV - Discount) + Delivery Fee · Night Store Cost = ₹2,300/night across all{' '}
             {formatNumber(totalStoreNights)} eligible store-nights ({formatNumber(totalZeroOrderNights)} with 0 orders).
           </span>
         </div>
-        <span className="text-slate-400">{periodSummaryLabel}</span>
+        <span className="text-[#687078]">{periodSummaryLabel}</span>
       </div>
 
       {/* KPI Summary Cards */}
@@ -394,16 +394,16 @@ export default function UnitEconomicsPage() {
           subtitle="Bridge from 22% Merchandise Gross Margin to final Contribution Margin (INR)"
           className="lg:col-span-2"
           action={
-            <div className="inline-flex rounded-lg border border-[#243149] bg-[#0B1220] p-0.5 text-xs">
+            <div className="inline-flex rounded-md border border-[#E7E2DC] bg-[#F8F6F2] p-0.5 text-xs">
               {(['Night', 'Day'] as const).map((seg) => (
                 <button
                   key={seg}
                   type="button"
                   onClick={() => setWaterfallSegment(seg)}
-                  className={`rounded-md px-3 py-1 font-medium transition-colors ${
+                  className={`rounded px-3 py-1 font-medium transition-colors ${
                     waterfallSegment === seg
-                      ? 'bg-[#8B7CFF] text-white'
-                      : 'text-slate-400 hover:text-slate-100'
+                      ? 'bg-[#E34234] text-white'
+                      : 'text-[#687078] hover:text-[#202124]'
                   }`}
                 >
                   {seg} P&amp;L
@@ -414,20 +414,20 @@ export default function UnitEconomicsPage() {
         >
           {activeWaterfallRow ? (
             <>
-              <div className="mb-3 flex flex-wrap items-center gap-3 text-xs text-slate-300">
+              <div className="mb-3 flex flex-wrap items-center gap-3 text-xs text-[#687078]">
                 <span>
-                  Delivered Orders: <strong>{formatNumber(activeWaterfallRow.delivered_orders)}</strong>
+                  Delivered Orders: <strong className="text-[#202124]">{formatNumber(activeWaterfallRow.delivered_orders)}</strong>
                 </span>
                 <span>·</span>
                 <span>
-                  Gross GMV: <strong>{formatINR(activeWaterfallRow.gmv)}</strong>
+                  Gross GMV: <strong className="text-[#202124]">{formatINR(activeWaterfallRow.gmv)}</strong>
                 </span>
                 <span>·</span>
                 <span>
                   Contribution Margin:{' '}
                   <strong
                     className={
-                      activeWaterfallRow.contribution_margin < 0 ? 'text-[#F87171]' : 'text-[#22C55E]'
+                      activeWaterfallRow.contribution_margin < 0 ? 'text-[#B83225]' : 'text-[#16835D]'
                     }
                   >
                     {formatSignedINR(activeWaterfallRow.contribution_margin, false)} (
@@ -453,7 +453,7 @@ export default function UnitEconomicsPage() {
                       fontSize={11}
                       tickFormatter={(v) => `₹${(Number(v) / 1e5).toFixed(0)}L`}
                     />
-                    <ReferenceLine y={0} stroke="#475569" />
+                    <ReferenceLine y={0} stroke="#D5CFC7" />
                     <Tooltip
                       contentStyle={{
                         backgroundColor: CHART_COLORS.tooltipBg,
@@ -600,7 +600,7 @@ export default function UnitEconomicsPage() {
         title="Detailed Financial P&L Breakdown"
         subtitle="Complete INR ledger by city, day/night segment, and hour band"
         action={
-          <div className="inline-flex rounded-lg border border-[#243149] bg-[#0B1220] p-0.5 text-xs">
+          <div className="inline-flex rounded-md border border-[#E7E2DC] bg-[#F8F6F2] p-0.5 text-xs">
             {(
               [
                 { id: 'by_city', label: 'By City & Day/Night' },
@@ -612,8 +612,8 @@ export default function UnitEconomicsPage() {
                 key={t.id}
                 type="button"
                 onClick={() => setTableTab(t.id)}
-                className={`rounded-md px-3 py-1 font-medium transition-colors ${
-                  tableTab === t.id ? 'bg-[#8B7CFF] text-white' : 'text-slate-400 hover:text-slate-100'
+                className={`rounded px-3 py-1 font-medium transition-colors ${
+                  tableTab === t.id ? 'bg-[#E34234] text-white' : 'text-[#687078] hover:text-[#202124]'
                 }`}
               >
                 {t.label}

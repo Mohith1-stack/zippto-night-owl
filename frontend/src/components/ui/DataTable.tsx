@@ -67,7 +67,7 @@ export function DataTable<T>({
 
   if (rows.length === 0) {
     return (
-      <div className="rounded-lg border border-[#243149] bg-[#0B1220] p-6 text-center text-xs text-slate-400">
+      <div className="rounded-md border border-[#E7E2DC] bg-[#F8F6F2] p-6 text-center text-xs text-[#687078]">
         {emptyLabel}
       </div>
     );
@@ -75,9 +75,9 @@ export function DataTable<T>({
 
   return (
     <div className="space-y-3">
-      <div className="overflow-x-auto rounded-lg border border-[#243149]">
-        <table className="min-w-full divide-y divide-[#243149] text-left text-xs">
-          <thead className="bg-[#0B1220] text-[11px] font-semibold tracking-wide text-slate-400 uppercase">
+      <div className="overflow-x-auto rounded-md border border-[#E7E2DC]">
+        <table className="min-w-full divide-y divide-[#E7E2DC] text-left text-xs">
+          <thead className="bg-[#F8F6F2] text-[11px] font-semibold tracking-wide text-[#687078] uppercase">
             <tr>
               {columns.map((col) => (
                 <th
@@ -90,14 +90,14 @@ export function DataTable<T>({
                     <button
                       type="button"
                       onClick={() => handleSort(col.key)}
-                      className={`inline-flex items-center gap-1 hover:text-slate-100 ${
+                      className={`inline-flex items-center gap-1 hover:text-[#202124] ${
                         col.align === 'right' ? 'flex-row-reverse' : ''
                       }`}
                     >
                       <span>{col.header}</span>
                       <ArrowUpDown
                         className={`h-3 w-3 ${
-                          sortCol === col.key ? 'text-[#8B7CFF]' : 'text-slate-500'
+                          sortCol === col.key ? 'text-[#E34234]' : 'text-[#93999E]'
                         }`}
                       />
                     </button>
@@ -108,7 +108,7 @@ export function DataTable<T>({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#243149]/70 bg-[#111A2B]">
+          <tbody className="divide-y divide-[#E7E2DC] bg-white text-[#202124]">
             {pageRows.map((row) => {
               const key = rowKey(row);
               const isSelected = selectedKey === key;
@@ -127,9 +127,11 @@ export function DataTable<T>({
                         }
                       : undefined
                   }
-                  className={`transition-colors ${
-                    onRowClick ? 'cursor-pointer hover:bg-[#172238] focus:bg-[#172238] focus:outline-none' : 'hover:bg-[#172238]/60'
-                  } ${isSelected ? 'bg-[#8B7CFF]/12' : ''}`}
+                  className={`transition-colors duration-150 ${
+                    onRowClick
+                      ? 'cursor-pointer hover:bg-[#FFF4F1] focus:bg-[#FFF4F1] focus:outline-none'
+                      : 'hover:bg-[#F8F6F2]'
+                  } ${isSelected ? 'bg-[#FFF4F1]' : ''}`}
                 >
                   {columns.map((col) => (
                     <td
@@ -149,7 +151,7 @@ export function DataTable<T>({
       </div>
 
       {sortedRows.length > pageSize && (
-        <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="flex items-center justify-between text-xs text-[#687078]">
           <span>
             Showing {(safePage - 1) * pageSize + 1}–
             {Math.min(safePage * pageSize, sortedRows.length)} of {sortedRows.length} rows
@@ -159,19 +161,19 @@ export function DataTable<T>({
               type="button"
               disabled={safePage <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="inline-flex items-center rounded border border-[#243149] bg-[#172238] px-2 py-1 text-slate-300 hover:border-[#8B7CFF] disabled:opacity-40"
+              className="inline-flex items-center rounded border border-[#E7E2DC] bg-white px-2 py-1 text-[#202124] hover:border-[#E34234] hover:text-[#E34234] disabled:opacity-40"
               aria-label="Previous page"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
             </button>
-            <span className="px-2 tabular-nums text-slate-300">
+            <span className="px-2 tabular-nums text-[#202124]">
               Page {safePage} / {totalPages}
             </span>
             <button
               type="button"
               disabled={safePage >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="inline-flex items-center rounded border border-[#243149] bg-[#172238] px-2 py-1 text-slate-300 hover:border-[#8B7CFF] disabled:opacity-40"
+              className="inline-flex items-center rounded border border-[#E7E2DC] bg-white px-2 py-1 text-[#202124] hover:border-[#E34234] hover:text-[#E34234] disabled:opacity-40"
               aria-label="Next page"
             >
               <ChevronRight className="h-3.5 w-3.5" />

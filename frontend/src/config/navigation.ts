@@ -22,7 +22,7 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   {
     path: '/',
-    label: 'Executive Overview',
+    label: 'Overview',
     shortLabel: 'Overview',
     subtitle: 'Business performance, order volume, and contribution margin',
     icon: LayoutDashboard,
@@ -50,14 +50,14 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     path: '/experiments',
-    label: 'Experiment Analysis',
+    label: 'Experiments',
     shortLabel: 'Experiments',
     subtitle: 'Free-delivery test outcomes, confidence intervals, and 8-week trend',
     icon: FlaskConical,
   },
   {
     path: '/customers',
-    label: 'Customer Behaviour',
+    label: 'Customers',
     shortLabel: 'Customers',
     subtitle: 'Night repeat rates, daytime overlap, segments, and cohort retention',
     icon: Users,
@@ -86,17 +86,29 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const CHART_COLORS = {
-  accent: '#8B7CFF',
-  accentMuted: '#6D5DF6',
-  positive: '#22C55E',
-  negative: '#F87171',
-  warning: '#FBBF24',
-  slate: '#94A3B8',
-  cyan: '#38BDF8',
-  grid: '#1E293B',
-  axis: '#64748B',
-  tooltipBg: '#0B1220',
-  tooltipBorder: '#243149',
+  vermilion: '#E34234',
+  vermilionDeep: '#B83225',
+  vermilionDark: '#922B21',
+  vermilionLight: '#FCEAE7',
+  vermilionPale: '#FFF4F1',
+  charcoal: '#202124',
+  secondary: '#687078',
+  muted: '#93999E',
+  border: '#E7E2DC',
+  surface: '#FFFFFF',
+  ivory: '#F8F6F2',
+  // Semantic tokens aligned with editorial design system
+  accent: '#E34234',
+  accentMuted: '#B83225',
+  positive: '#16835D',
+  negative: '#B83225',
+  warning: '#C78727',
+  slate: '#687078',
+  cyan: '#4775A8',
+  grid: '#EDE9E2',
+  axis: '#687078',
+  tooltipBg: '#FFFFFF',
+  tooltipBorder: '#E7E2DC',
 } as const;
 
 export const HOUR_BAND_OPTIONS: string[] = [

@@ -58,6 +58,23 @@ interface ConversationSession {
   turns: ChatTurn[];
 }
 
+const LEGACY_CHART_COLOR_MAP: Record<string, string> = {
+  '#8B7CFF': CHART_COLORS.vermilion,
+  '#8b7cff': CHART_COLORS.vermilion,
+  '#38BDF8': CHART_COLORS.slate,
+  '#38bdf8': CHART_COLORS.slate,
+  '#22C55E': CHART_COLORS.positive,
+  '#22c55e': CHART_COLORS.positive,
+  '#F87171': CHART_COLORS.negative,
+  '#f87171': CHART_COLORS.negative,
+  '#FBBF24': CHART_COLORS.warning,
+  '#fbbf24': CHART_COLORS.warning,
+};
+
+function mapAssistantSeriesColor(color: string): string {
+  return LEGACY_CHART_COLOR_MAP[color] ?? color;
+}
+
 const ANSWER_TYPE_META: Record<
   AssistantChatResponse['answer_type'],
   { label: string; tone: 'positive' | 'accent' | 'warning' | 'negative' | 'neutral' }
@@ -76,7 +93,7 @@ function renderInlineCode(text: string) {
     seg.startsWith('`') && seg.endsWith('`') && seg.length > 2 ? (
       <code
         key={i}
-        className="rounded bg-[#172238] px-1.5 py-0.5 font-mono text-[11px] text-[#C4BCFF] tabular-nums"
+        className="rounded border border-[#E34234]/20 bg-[#FFF4F1] px-1.5 py-0.5 font-mono text-[11px] text-[#922B21] tabular-nums"
       >
         {seg.slice(1, -1)}
       </code>
@@ -94,7 +111,7 @@ function renderInlineMarkdown(text: string) {
         {tokens.map((tok, tIdx) => {
           if (tok.startsWith('**') && tok.endsWith('**') && tok.length > 4) {
             return (
-              <strong key={tIdx} className="font-semibold text-white">
+              <strong key={tIdx} className="font-semibold text-[#202124]">
                 {renderInlineCode(tok.slice(2, -2))}
               </strong>
             );
@@ -111,13 +128,13 @@ function AssistantChartRenderer({ spec }: { spec: AssistantChartSpec }) {
     const rows = spec.data.slice(0, 12);
     const cols = spec.columns;
     return (
-      <div className="rounded-lg border border-[#243149] bg-[#080D19] p-3">
-        <div className="mb-2 text-xs font-semibold text-slate-200">{spec.title}</div>
-        {spec.subtitle && <div className="mb-2 text-[11px] text-slate-400">{spec.subtitle}</div>}
+      <div className="rounded-md border border-[#E7E2DC] bg-[#F8F6F2] p-3">
+        <div className="mb-2 text-xs font-semibold text-[#202124]">{spec.title}</div>
+        {spec.subtitle && <div className="mb-2 text-[11px] text-[#687078]">{spec.subtitle}</div>}
         <div className="overflow-x-auto">
           <table className="min-w-full text-left text-[11px]">
             <thead>
-              <tr className="border-b border-[#243149] text-slate-400 uppercase">
+              <tr className="border-b border-[#E7E2DC] text-[#687078] uppercase">
                 {cols.map((c) => (
                   <th key={c.key} className="px-2.5 py-1.5 whitespace-nowrap">
                     {c.label}
@@ -125,7 +142,7 @@ function AssistantChartRenderer({ spec }: { spec: AssistantChartSpec }) {
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#243149]/50">
+            <tbody className="divide-y divide-[#E7E2DC]">
               {rows.map((r, rIdx) => (
                 <tr key={rIdx}>
                   {cols.map((c) => {
@@ -137,7 +154,7 @@ function AssistantChartRenderer({ spec }: { spec: AssistantChartSpec }) {
                           : formatNumber(v, Number.isInteger(v) ? 0 : 2)
                         : String(v ?? '—');
                     return (
-                      <td key={c.key} className="px-2.5 py-1.5 tabular-nums text-slate-200 whitespace-nowrap">
+                      <td key={c.key} className="px-2.5 py-1.5 tabular-nums text-[#202124] whitespace-nowrap">
                         {rendered}
                       </td>
                     );
@@ -159,9 +176,9 @@ function AssistantChartRenderer({ spec }: { spec: AssistantChartSpec }) {
   };
 
   return (
-    <div className="rounded-lg border border-[#243149] bg-[#080D19] p-3">
-      <div className="mb-1 text-xs font-semibold text-slate-200">{spec.title}</div>
-      {spec.subtitle && <div className="mb-2 text-[11px] text-slate-400">{spec.subtitle}</div>}
+    <div className="rounded-md border border-[#E7E2DC] bg-[#F8F6F2] p-3">
+      <div className="mb-1 text-xs font-semibold text-[#202124]">{spec.title}</div>
+      {spec.subtitle && <div className="mb-2 text-[11px] text-[#687078]">{spec.subtitle}</div>}
       <div className="h-60 w-full">
         <ResponsiveContainer width="100%" height="100%">
           {spec.chart_type === 'line' || spec.chart_type === 'forecast' ? (
@@ -170,7 +187,9 @@ function AssistantChartRenderer({ spec }: { spec: AssistantChartSpec }) {
               <XAxis dataKey={spec.x_key ?? 'label'} stroke={CHART_COLORS.axis} fontSize={10} minTickGap={16} />
               <YAxis stroke={CHART_COLORS.axis} fontSize={10} tickFormatter={formatTick} />
               <Tooltip
-                contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 11 }}
+                contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 11, color: '#202124' }}
+                itemStyle={{ color: '#202124' }}
+                labelStyle={{ color: '#202124', fontWeight: 600 }}
                 formatter={(v, name) => [
                   spec.y_format === 'inr' ? formatINR(toScalarNumber(v), true) : formatNumber(toScalarNumber(v), 2),
                   String(name ?? ''),
@@ -183,7 +202,7 @@ function AssistantChartRenderer({ spec }: { spec: AssistantChartSpec }) {
                   type="monotone"
                   dataKey={s.data_key}
                   name={s.label}
-                  stroke={s.color}
+                  stroke={mapAssistantSeriesColor(s.color)}
                   strokeWidth={2}
                   dot={false}
                   isAnimationActive={false}
@@ -196,7 +215,9 @@ function AssistantChartRenderer({ spec }: { spec: AssistantChartSpec }) {
               <XAxis dataKey={spec.x_key ?? 'label'} stroke={CHART_COLORS.axis} fontSize={10} />
               <YAxis stroke={CHART_COLORS.axis} fontSize={10} tickFormatter={formatTick} />
               <Tooltip
-                contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 11 }}
+                contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 11, color: '#202124' }}
+                itemStyle={{ color: '#202124' }}
+                labelStyle={{ color: '#202124', fontWeight: 600 }}
                 formatter={(v, name) => [
                   spec.y_format === 'inr' ? formatINR(toScalarNumber(v), true) : formatNumber(toScalarNumber(v), 2),
                   String(name ?? ''),
@@ -208,7 +229,7 @@ function AssistantChartRenderer({ spec }: { spec: AssistantChartSpec }) {
                   key={s.data_key}
                   dataKey={s.data_key}
                   name={s.label}
-                  fill={s.color}
+                  fill={mapAssistantSeriesColor(s.color)}
                   radius={[4, 4, 0, 0]}
                   maxBarSize={48}
                   isAnimationActive={false}
@@ -364,11 +385,11 @@ export default function AssistantPage() {
       <aside className="w-full shrink-0 space-y-4 lg:w-80">
         <Card className="p-4">
           <div className="flex items-center justify-between gap-2 mb-3">
-            <div className="text-xs font-semibold text-slate-200 uppercase">Conversations</div>
+            <div className="text-xs font-semibold text-[#202124] uppercase">Conversations</div>
             <button
               type="button"
               onClick={startNewConversation}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#8B7CFF]/40 bg-[#8B7CFF]/15 px-2.5 py-1 text-xs font-medium text-[#A99EFF] hover:bg-[#8B7CFF]/25"
+              className="inline-flex items-center gap-1 rounded-md border border-[#E34234]/30 bg-[#FFF4F1] px-2.5 py-1 text-xs font-medium text-[#922B21] hover:bg-[#FCEAE7]"
             >
               <MessageSquarePlus className="h-3.5 w-3.5" />
               New Chat
@@ -380,10 +401,10 @@ export default function AssistantPage() {
                 key={s.id}
                 type="button"
                 onClick={() => setActiveSessionId(s.id)}
-                className={`w-full truncate rounded-lg border px-2.5 py-1.5 text-left text-xs transition-colors ${
+                className={`w-full truncate rounded-md border px-2.5 py-1.5 text-left text-xs transition-colors ${
                   s.id === activeSession.id
-                    ? 'border-[#8B7CFF]/50 bg-[#172238] text-white'
-                    : 'border-transparent bg-[#0B1220] text-slate-400 hover:text-slate-200'
+                    ? 'border-[#E34234]/40 bg-[#FFF4F1] font-medium text-[#922B21]'
+                    : 'border-transparent bg-[#F8F6F2] text-[#687078] hover:text-[#202124]'
                 }`}
               >
                 {s.title}
@@ -395,21 +416,21 @@ export default function AssistantPage() {
         {/* Honest Provider Status */}
         <Card className="p-4">
           <div className="flex items-center justify-between gap-2 mb-2">
-            <span className="text-xs font-semibold text-slate-200 uppercase flex items-center gap-1.5">
-              <Database className="h-3.5 w-3.5 text-[#8B7CFF]" />
+            <span className="text-xs font-semibold text-[#202124] uppercase flex items-center gap-1.5">
+              <Database className="h-3.5 w-3.5 text-[#E34234]" />
               AI Provider Status
             </span>
             <Badge tone={providerStatus?.available ? 'positive' : 'warning'}>
               {providerStatus?.available ? 'Model Connected' : 'Deterministic Mode'}
             </Badge>
           </div>
-          <p className="text-[11px] leading-relaxed text-slate-400">
+          <p className="text-[11px] leading-relaxed text-[#687078]">
             {providerStatus?.available
               ? providerStatus.detail
               : 'External LLM disabled (AI_PROVIDER=none). Queries execute directly against verified warehouse metrics and SQL.'}
           </p>
           {statusQ.data && (
-            <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] text-slate-400">
+            <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] text-[#687078]">
               <Badge tone="neutral">{statusQ.data.available_tools.length} Analytics Tools</Badge>
               <Badge tone="neutral">Source: {statusQ.data.analytics_source}</Badge>
             </div>
@@ -418,13 +439,13 @@ export default function AssistantPage() {
 
         {/* Suggested Questions */}
         <Card className="p-4">
-          <div className="mb-3 text-xs font-semibold text-slate-200 uppercase">
+          <div className="mb-3 text-xs font-semibold text-[#202124] uppercase">
             Suggested Questions
           </div>
           <div className="space-y-3 max-h-[360px] overflow-y-auto pr-1">
             {groupedSuggestions.map(([cat, items]) => (
               <div key={cat} className="space-y-1.5">
-                <div className="text-[10px] font-semibold tracking-wide text-[#8B7CFF] uppercase">
+                <div className="text-[10px] font-semibold tracking-wide text-[#E34234] uppercase">
                   {cat}
                 </div>
                 {items.map((item) => (
@@ -433,7 +454,7 @@ export default function AssistantPage() {
                     type="button"
                     disabled={sending}
                     onClick={() => void sendQuestion(item.question)}
-                    className="w-full rounded-lg border border-[#243149] bg-[#0B1220] px-2.5 py-2 text-left text-xs text-slate-300 transition-colors hover:border-[#8B7CFF] hover:text-white disabled:opacity-50"
+                    className="w-full rounded-md border border-[#E7E2DC] bg-[#F8F6F2] px-2.5 py-2 text-left text-xs text-[#687078] transition-colors hover:border-[#E34234] hover:text-[#202124] disabled:opacity-50"
                   >
                     {item.question}
                   </button>
@@ -445,16 +466,16 @@ export default function AssistantPage() {
       </aside>
 
       {/* Main Conversational Analytics Area */}
-      <div className="flex min-w-0 flex-1 flex-col rounded-xl border border-[#243149] bg-[#111A2B]">
+      <div className="flex min-w-0 flex-1 flex-col rounded-md border border-[#E7E2DC] bg-[#FFFFFF] shadow-sm">
         {/* Header Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#243149] px-5 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E7E2DC] px-5 py-3.5">
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#8B7CFF]/40 bg-[#8B7CFF]/15 text-[#8B7CFF]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-md border border-[#E34234]/25 bg-[#FFF4F1] text-[#E34234]">
               <Bot className="h-4 w-4" />
             </div>
             <div>
-              <div className="text-sm font-semibold text-slate-100">Ask Zippto</div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-sm font-semibold text-[#202124]">Ask Zippto</div>
+              <div className="text-[11px] text-[#687078]">
                 Ask questions about orders, profitability, and customers · Scope: {filters.city || 'All Cities'} ({periodSummaryLabel})
               </div>
             </div>
@@ -469,11 +490,11 @@ export default function AssistantPage() {
         <div className="flex-1 space-y-5 p-5 min-h-[460px] max-h-[68vh] overflow-y-auto">
           {activeSession.turns.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
-              <Bot className="h-10 w-10 text-[#8B7CFF]" />
-              <h2 className="mt-3 text-base font-semibold text-slate-100">
+              <Bot className="h-10 w-10 text-[#E34234]" />
+              <h2 className="mt-3 text-base font-semibold text-[#202124]">
                 Ask a question about Zippto Night Owl
               </h2>
-              <p className="mt-1 max-w-lg text-xs text-slate-400">
+              <p className="mt-1 max-w-lg text-xs text-[#687078]">
                 Answers are computed directly from verified warehouse records with source queries, charts, and explicit assumptions.
               </p>
             </div>
@@ -482,7 +503,7 @@ export default function AssistantPage() {
               if (turn.role === 'user') {
                 return (
                   <div key={turn.id} className="flex justify-end">
-                    <div className="max-w-2xl rounded-xl border border-[#8B7CFF]/40 bg-[#8B7CFF]/20 px-4 py-2.5 text-sm text-slate-100">
+                    <div className="max-w-2xl rounded-md border border-[#E34234]/25 bg-[#FFF4F1] px-4 py-2.5 text-sm text-[#202124]">
                       {turn.text}
                     </div>
                   </div>
@@ -493,7 +514,7 @@ export default function AssistantPage() {
               const typeMeta = resp ? ANSWER_TYPE_META[resp.answer_type] : ANSWER_TYPE_META.observed;
 
               return (
-                <div key={turn.id} className="space-y-3 rounded-xl border border-[#243149] bg-[#0B1220] p-4">
+                <div key={turn.id} className="space-y-3 rounded-md border border-[#E7E2DC] bg-[#FFFFFF] p-4">
                   {/* Top Badges */}
                   {resp && (
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -511,7 +532,7 @@ export default function AssistantPage() {
                         <button
                           type="button"
                           onClick={() => void handleCopy(turn.text, 'answer')}
-                          className="inline-flex items-center gap-1 rounded border border-[#243149] bg-[#111A2B] px-2 py-1 text-[11px] text-slate-300 hover:border-[#8B7CFF] hover:text-white"
+                          className="inline-flex items-center gap-1 rounded border border-[#E7E2DC] bg-[#F8F6F2] px-2 py-1 text-[11px] text-[#687078] hover:border-[#E34234] hover:text-[#202124]"
                           aria-label="Copy answer"
                         >
                           <Copy className="h-3 w-3" />
@@ -522,8 +543,8 @@ export default function AssistantPage() {
                           onClick={() => void handleFeedback(turn.id, idx, true)}
                           className={`rounded border p-1 ${
                             turn.feedback === 'helpful'
-                              ? 'border-[#22C55E] bg-[#22C55E]/20 text-[#22C55E]'
-                              : 'border-[#243149] bg-[#111A2B] text-slate-400 hover:text-white'
+                              ? 'border-[#16835D] bg-[#ECFDF5] text-[#16835D]'
+                              : 'border-[#E7E2DC] bg-[#F8F6F2] text-[#687078] hover:text-[#202124]'
                           }`}
                           aria-label="Mark answer helpful"
                         >
@@ -534,8 +555,8 @@ export default function AssistantPage() {
                           onClick={() => void handleFeedback(turn.id, idx, false)}
                           className={`rounded border p-1 ${
                             turn.feedback === 'not_helpful'
-                              ? 'border-[#F87171] bg-[#F87171]/20 text-[#F87171]'
-                              : 'border-[#243149] bg-[#111A2B] text-slate-400 hover:text-white'
+                              ? 'border-[#B83225] bg-[#FCEAE7] text-[#B83225]'
+                              : 'border-[#E7E2DC] bg-[#F8F6F2] text-[#687078] hover:text-[#202124]'
                           }`}
                           aria-label="Mark answer not helpful"
                         >
@@ -546,7 +567,7 @@ export default function AssistantPage() {
                   )}
 
                   {/* Narrative Answer (strictly escaped React JSX rendering, no raw HTML injection) */}
-                  <div className="space-y-1 text-xs text-slate-200">
+                  <div className="space-y-1 text-xs text-[#202124]">
                     {renderInlineMarkdown(turn.text)}
                   </div>
 
@@ -554,9 +575,9 @@ export default function AssistantPage() {
                   {resp && resp.metrics.length > 0 && (
                     <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                       {resp.metrics.map((m) => (
-                        <div key={m.label} className="rounded-lg border border-[#243149] bg-[#111A2B] p-2.5">
-                          <div className="text-[10px] text-slate-400 uppercase">{m.label}</div>
-                          <div className="mt-0.5 text-sm font-semibold text-slate-100 tabular-nums">
+                        <div key={m.label} className="rounded-md border border-[#E7E2DC] bg-[#F8F6F2] p-2.5">
+                          <div className="text-[10px] text-[#687078] uppercase">{m.label}</div>
+                          <div className="mt-0.5 text-sm font-semibold text-[#202124] tabular-nums">
                             {m.value}
                           </div>
                         </div>
@@ -575,18 +596,18 @@ export default function AssistantPage() {
 
                   {/* Evidence Citations & SQL Viewer */}
                   {resp && resp.evidence.length > 0 && (
-                    <div className="space-y-2 border-t border-[#243149] pt-2.5">
-                      <div className="text-[11px] font-semibold text-slate-300 uppercase">
+                    <div className="space-y-2 border-t border-[#E7E2DC] pt-2.5">
+                      <div className="text-[11px] font-semibold text-[#687078] uppercase">
                         Evidence &amp; Source Citations
                       </div>
                       {resp.evidence.map((ev, eIdx) => {
                         const sqlKey = `${turn.id}_${eIdx}`;
                         const sqlOpen = Boolean(expandedSql[sqlKey]);
                         return (
-                          <div key={sqlKey} className="rounded-lg border border-[#243149] bg-[#111A2B] p-2.5 text-[11px] text-slate-300">
+                          <div key={sqlKey} className="rounded-md border border-[#E7E2DC] bg-[#F8F6F2] p-2.5 text-[11px] text-[#687078]">
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <div>
-                                <span className="font-semibold text-[#A99EFF]">{ev.metric_or_query_id}</span> ·{' '}
+                                <span className="font-semibold text-[#E34234]">{ev.metric_or_query_id}</span> ·{' '}
                                 <span>{ev.source_name}</span> · Period: <span>{ev.reporting_period}</span> ·{' '}
                                 <span>{ev.data_source}</span> ({ev.verification_status})
                               </div>
@@ -597,7 +618,7 @@ export default function AssistantPage() {
                                     onClick={() =>
                                       setExpandedSql((prev) => ({ ...prev, [sqlKey]: !prev[sqlKey] }))
                                     }
-                                    className="inline-flex items-center gap-1 rounded border border-[#243149] bg-[#0B1220] px-2 py-0.5 text-[10px] text-slate-300 hover:text-white"
+                                    className="inline-flex items-center gap-1 rounded border border-[#E7E2DC] bg-[#FFFFFF] px-2 py-0.5 text-[10px] text-[#687078] hover:text-[#202124]"
                                   >
                                     {sqlOpen ? <ChevronDown className="h-3 w-3" /> : <ChevronRight className="h-3 w-3" />}
                                     {sqlOpen ? 'Hide SQL' : 'Inspect SQL'}
@@ -605,7 +626,7 @@ export default function AssistantPage() {
                                   <button
                                     type="button"
                                     onClick={() => void handleCopy(ev.sql_query ?? '', 'SQL query')}
-                                    className="inline-flex items-center gap-1 rounded border border-[#243149] bg-[#0B1220] px-2 py-0.5 text-[10px] text-slate-300 hover:text-white"
+                                    className="inline-flex items-center gap-1 rounded border border-[#E7E2DC] bg-[#FFFFFF] px-2 py-0.5 text-[10px] text-[#687078] hover:text-[#202124]"
                                   >
                                     <Copy className="h-3 w-3" />
                                     Copy SQL
@@ -614,7 +635,7 @@ export default function AssistantPage() {
                               )}
                             </div>
                             {sqlOpen && ev.sql_query && (
-                              <pre className="mt-2 overflow-x-auto rounded border border-[#243149] bg-[#080D19] p-2.5 font-mono text-[11px] text-slate-300">
+                              <pre className="mt-2 overflow-x-auto rounded border border-[#E7E2DC] bg-[#FFFFFF] p-2.5 font-mono text-[11px] text-[#202124]">
                                 {ev.sql_query}
                               </pre>
                             )}
@@ -626,10 +647,10 @@ export default function AssistantPage() {
 
                   {/* Assumptions & Limitations */}
                   {resp && (resp.assumptions.length > 0 || resp.limitations.length > 0) && (
-                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 text-[11px] text-slate-400">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 text-[11px] text-[#687078]">
                       {resp.assumptions.length > 0 && (
-                        <div className="rounded border border-[#243149] bg-[#111A2B] p-2.5">
-                          <div className="font-semibold text-slate-300 mb-1">Assumptions</div>
+                        <div className="rounded border border-[#E7E2DC] bg-[#F8F6F2] p-2.5">
+                          <div className="font-semibold text-[#687078] mb-1">Assumptions</div>
                           <ul className="list-disc pl-4 space-y-0.5">
                             {resp.assumptions.map((a) => (
                               <li key={a}>{a}</li>
@@ -638,8 +659,8 @@ export default function AssistantPage() {
                         </div>
                       )}
                       {resp.limitations.length > 0 && (
-                        <div className="rounded border border-[#243149] bg-[#111A2B] p-2.5">
-                          <div className="font-semibold text-slate-300 mb-1">Limitations</div>
+                        <div className="rounded border border-[#E7E2DC] bg-[#F8F6F2] p-2.5">
+                          <div className="font-semibold text-[#687078] mb-1">Limitations</div>
                           <ul className="list-disc pl-4 space-y-0.5">
                             {resp.limitations.map((l) => (
                               <li key={l}>{l}</li>
@@ -655,14 +676,14 @@ export default function AssistantPage() {
           )}
 
           {sending && (
-            <div className="rounded-xl border border-[#243149] bg-[#0B1220] p-4 text-xs text-slate-400 animate-pulse">
+            <div className="rounded-md border border-[#E7E2DC] bg-[#FFFFFF] p-4 text-xs text-[#687078] animate-pulse">
               Calculating response from warehouse records...
             </div>
           )}
         </div>
 
         {/* Bottom Input Area */}
-        <div className="border-t border-[#243149] p-4">
+        <div className="border-t border-[#E7E2DC] p-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
             <textarea
               rows={2}
@@ -671,13 +692,13 @@ export default function AssistantPage() {
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               onKeyDown={onKeyDown}
-              className="flex-1 resize-none rounded-lg border border-[#243149] bg-[#0B1220] px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:border-[#8B7CFF] focus:outline-none"
+              className="flex-1 resize-none rounded-md border border-[#E7E2DC] bg-[#FFFFFF] px-3.5 py-2.5 text-xs text-[#202124] placeholder-[#93999E] focus:border-[#E34234] focus:outline-none"
             />
             <button
               type="button"
               disabled={sending || !inputText.trim()}
               onClick={() => void sendQuestion(inputText)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#8B7CFF] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#7A6AF5] disabled:opacity-40"
+              className="inline-flex items-center justify-center gap-1.5 rounded-md bg-[#E34234] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#B83225] disabled:opacity-40"
             >
               <Send className="h-3.5 w-3.5" />
               Send

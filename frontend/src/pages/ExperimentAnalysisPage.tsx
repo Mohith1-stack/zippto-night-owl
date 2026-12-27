@@ -86,8 +86,8 @@ export default function ExperimentAnalysisPage() {
         sortValue: (r) => r.exp_week,
         render: (r) => (
           <div>
-            <span className="font-semibold text-slate-100">Week {r.exp_week}</span>
-            <div className="text-[10px] text-slate-400">
+            <span className="font-semibold text-[#202124]">Week {r.exp_week}</span>
+            <div className="text-[10px] text-[#687078]">
               {r.week_start} to {r.week_end}
             </div>
           </div>
@@ -129,7 +129,7 @@ export default function ExperimentAnalysisPage() {
         render: (r) => (
           <span
             className={`font-semibold ${
-              r.rel_lift_pct >= 0 ? 'text-[#22C55E]' : 'text-[#F87171]'
+              r.rel_lift_pct >= 0 ? 'text-[#16835D]' : 'text-[#B83225]'
             }`}
           >
             {r.rel_lift_pct >= 0 ? '+' : ''}
@@ -204,7 +204,7 @@ export default function ExperimentAnalysisPage() {
         header: 'Causal Variable CM',
         align: 'right',
         render: (r) => (
-          <span className={r.variable_contribution_margin >= 0 ? 'text-[#22C55E] font-semibold' : 'text-[#F87171] font-semibold'}>
+          <span className={r.variable_contribution_margin >= 0 ? 'text-[#16835D] font-semibold' : 'text-[#B83225] font-semibold'}>
             {formatSignedINR(r.variable_contribution_margin, false)}
           </span>
         ),
@@ -226,7 +226,7 @@ export default function ExperimentAnalysisPage() {
         header: 'Desc. Loaded CM*',
         align: 'right',
         render: (r) => (
-          <span className={r.descriptive_fully_loaded_cm < 0 ? 'text-[#F87171]' : 'text-[#22C55E]'}>
+          <span className={r.descriptive_fully_loaded_cm < 0 ? 'text-[#B83225]' : 'text-[#16835D]'}>
             {formatSignedINR(r.descriptive_fully_loaded_cm, false)}
           </span>
         ),
@@ -316,19 +316,19 @@ export default function ExperimentAnalysisPage() {
   const groupPairs = {
     conversion: [
       { group: 'free_delivery', value: convTrtPct, fill: CHART_COLORS.accent },
-      { group: 'control', value: convCtrlPct, fill: CHART_COLORS.cyan },
+      { group: 'control', value: convCtrlPct, fill: CHART_COLORS.slate },
     ],
     frequency: [
       { group: 'free_delivery', value: prim.treatment_mean, fill: CHART_COLORS.accent },
-      { group: 'control', value: prim.control_mean, fill: CHART_COLORS.cyan },
+      { group: 'control', value: prim.control_mean, fill: CHART_COLORS.slate },
     ],
     aov: [
       { group: 'free_delivery', value: aov.treatment_ratio, fill: CHART_COLORS.accent },
-      { group: 'control', value: aov.control_ratio, fill: CHART_COLORS.cyan },
+      { group: 'control', value: aov.control_ratio, fill: CHART_COLORS.slate },
     ],
     vcm: [
       { group: 'free_delivery', value: vcmUser.treatment_mean, fill: CHART_COLORS.accent },
-      { group: 'control', value: vcmUser.control_mean, fill: CHART_COLORS.cyan },
+      { group: 'control', value: vcmUser.control_mean, fill: CHART_COLORS.slate },
     ],
   };
 
@@ -337,7 +337,7 @@ export default function ExperimentAnalysisPage() {
   return (
     <div className="space-y-6">
       {/* Header & Randomization Banner */}
-      <div className="flex flex-col justify-between gap-4 rounded-xl border border-[#8B7CFF]/35 bg-[#111A2B] p-4 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-md border border-[#E7E2DC] border-l-[3px] border-l-[#E34234] bg-[#FFFFFF] p-4 shadow-sm sm:flex-row sm:items-center">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone="accent">
@@ -353,7 +353,7 @@ export default function ExperimentAnalysisPage() {
               <Badge tone="neutral">Full Randomized Population (N = {formatNumber(rand.total_assigned_users)})</Badge>
             )}
           </div>
-          <p className="text-xs text-slate-300">
+          <p className="text-xs text-[#687078]">
             Treatment (free_delivery): <strong>{formatNumber(rand.treatment_users)}</strong> users (
             {rand.treatment_pct.toFixed(2)}%) · Control: <strong>{formatNumber(rand.control_users)}</strong> users (
             {rand.control_pct.toFixed(2)}%) · Window: {sum.population.observation_start} to{' '}
@@ -361,7 +361,7 @@ export default function ExperimentAnalysisPage() {
           </p>
         </div>
         {hasNonCityGlobalFilter && (
-          <div className="max-w-sm rounded-lg border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-3 py-2 text-[11px] text-[#FBBF24]">
+          <div className="max-w-sm rounded-lg border border-[#C78727]/35 bg-[#FFFBEB] px-3 py-2 text-[11px] text-[#C78727]">
             Note: Week, hour-band, and pre-launch filters do not alter the 8-week post-launch randomized ITT denominators shown here.
           </div>
         )}
@@ -512,7 +512,7 @@ export default function ExperimentAnalysisPage() {
               const pointPct = toForestX(item.liftPct);
               const zeroPct = toForestX(0);
               const barColor = !item.significant
-                ? '#94A3B8'
+                ? '#93999E'
                 : item.liftPct >= 0
                   ? CHART_COLORS.positive
                   : CHART_COLORS.negative;
@@ -522,14 +522,14 @@ export default function ExperimentAnalysisPage() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <Badge tone={item.tier === 'Primary' ? 'accent' : 'neutral'}>{item.tier}</Badge>
-                      <span className="font-medium text-slate-200">{item.label}</span>
+                      <span className="font-medium text-[#202124]">{item.label}</span>
                     </div>
                     <div className="flex items-center gap-2 tabular-nums">
-                      <span className="font-semibold text-slate-100">
+                      <span className="font-semibold text-[#202124]">
                         {item.liftPct >= 0 ? '+' : ''}
                         {item.liftPct.toFixed(2)}%
                       </span>
-                      <span className="text-slate-400">
+                      <span className="text-[#687078]">
                         [{item.ciLowPct.toFixed(2)}%, {item.ciHighPct.toFixed(2)}%]
                       </span>
                       <Badge tone={item.significant ? 'positive' : 'neutral'}>
@@ -537,10 +537,10 @@ export default function ExperimentAnalysisPage() {
                       </Badge>
                     </div>
                   </div>
-                  <div className="relative h-5 rounded bg-[#0B1220] border border-[#243149]">
+                  <div className="relative h-5 rounded bg-[#F8F6F2] border border-[#E7E2DC]">
                     {/* Zero reference line */}
                     <div
-                      className="absolute top-0 bottom-0 w-px bg-slate-500/70"
+                      className="absolute top-0 bottom-0 w-px bg-[#93999E]/60"
                       style={{ left: `${zeroPct}%` }}
                     />
                     {/* CI Whisker */}
@@ -555,7 +555,7 @@ export default function ExperimentAnalysisPage() {
                     />
                     {/* Point estimate dot */}
                     <div
-                      className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#080D19]"
+                      className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFFFFF]"
                       style={{
                         left: `${Math.min(99, Math.max(1, pointPct))}%`,
                         backgroundColor: barColor,
@@ -565,7 +565,7 @@ export default function ExperimentAnalysisPage() {
                 </div>
               );
             })}
-            <div className="flex justify-between text-[10px] text-slate-500 tabular-nums">
+            <div className="flex justify-between text-[10px] text-[#93999E] tabular-nums">
               <span>{forestMin.toFixed(0)}%</span>
               <span>0% Null Effect</span>
               <span>+{forestMax.toFixed(0)}%</span>
@@ -603,7 +603,7 @@ export default function ExperimentAnalysisPage() {
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#687078]">
             <span>City Chi-square p = {rand.city_chi2_p_value.toFixed(4)}</span>
             <span>Duplicate customer assignments: {rand.duplicate_assignments}</span>
           </div>
@@ -639,7 +639,7 @@ export default function ExperimentAnalysisPage() {
                   type="monotone"
                   dataKey="control_orders_per_user"
                   name="control"
-                  stroke={CHART_COLORS.cyan}
+                  stroke={CHART_COLORS.slate}
                   strokeWidth={2}
                   dot={{ r: 3 }}
                   isAnimationActive={false}
@@ -657,7 +657,7 @@ export default function ExperimentAnalysisPage() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={wk.weekly_effects} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
                 <CartesianGrid stroke={CHART_COLORS.grid} strokeDasharray="3 3" vertical={false} />
-                <ReferenceLine y={0} stroke="#475569" />
+                <ReferenceLine y={0} stroke="#D5CFC7" />
                 <XAxis dataKey="exp_week" stroke={CHART_COLORS.axis} fontSize={11} tickFormatter={(w) => `Wk ${w}`} />
                 <YAxis stroke={CHART_COLORS.axis} fontSize={11} tickFormatter={(v) => `${v}%`} />
                 <Tooltip
@@ -681,7 +681,7 @@ export default function ExperimentAnalysisPage() {
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#687078]">
             <span>
               Joint Wald stat (Treatment × Week): {wk.interaction_model_clustered.joint_wald_stat.toFixed(2)} (p ={' '}
               {formatPValue(wk.interaction_model_clustered.joint_wald_p_value)})
@@ -718,31 +718,31 @@ export default function ExperimentAnalysisPage() {
           rowKey={(r) => r.experiment_group}
         />
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-4 text-xs">
-          <div className="rounded-lg border border-[#243149] bg-[#0B1220] p-3">
-            <div className="text-slate-400">Total Night Orders</div>
-            <div className="mt-0.5 text-sm font-semibold text-slate-100 tabular-nums">
+          <div className="rounded-md border border-[#E7E2DC] bg-[#F8F6F2] p-3">
+            <div className="text-[#687078]">Total Night Orders</div>
+            <div className="mt-0.5 text-sm font-semibold text-[#202124] tabular-nums">
               {formatNumber(sum.margin_summary.company_wide_night_totals.total_night_orders)}
             </div>
           </div>
-          <div className="rounded-lg border border-[#243149] bg-[#0B1220] p-3">
-            <div className="text-slate-400">Company Variable CM</div>
-            <div className="mt-0.5 text-sm font-semibold text-[#22C55E] tabular-nums">
+          <div className="rounded-md border border-[#E7E2DC] bg-[#F8F6F2] p-3">
+            <div className="text-[#687078]">Company Variable CM</div>
+            <div className="mt-0.5 text-sm font-semibold text-[#16835D] tabular-nums">
               {formatINR(sum.margin_summary.company_wide_night_totals.total_variable_cm)}
             </div>
           </div>
-          <div className="rounded-lg border border-[#243149] bg-[#0B1220] p-3">
-            <div className="text-slate-400">Fixed Store Costs (Counted Once)</div>
-            <div className="mt-0.5 text-sm font-semibold text-[#FBBF24] tabular-nums">
+          <div className="rounded-md border border-[#E7E2DC] bg-[#F8F6F2] p-3">
+            <div className="text-[#687078]">Fixed Store Costs (Counted Once)</div>
+            <div className="mt-0.5 text-sm font-semibold text-[#C78727] tabular-nums">
               {formatINR(sum.margin_summary.company_wide_night_totals.total_fixed_store_night_cost_counted_once)}
             </div>
           </div>
-          <div className="rounded-lg border border-[#243149] bg-[#0B1220] p-3">
-            <div className="text-slate-400">Company Fully Loaded Night CM</div>
+          <div className="rounded-md border border-[#E7E2DC] bg-[#F8F6F2] p-3">
+            <div className="text-[#687078]">Company Fully Loaded Night CM</div>
             <div
               className={`mt-0.5 text-sm font-semibold tabular-nums ${
                 sum.margin_summary.company_wide_night_totals.company_fully_loaded_night_cm < 0
-                  ? 'text-[#F87171]'
-                  : 'text-[#22C55E]'
+                  ? 'text-[#B83225]'
+                  : 'text-[#16835D]'
               }`}
             >
               {formatSignedINR(
@@ -759,34 +759,34 @@ export default function ExperimentAnalysisPage() {
         <Card
           title="Treatment Delivery-Fee Compliance"
           subtitle="Observed fee waivers vs assigned experiment group"
-          action={<ShieldCheck className="h-4 w-4 text-[#22C55E]" />}
+          action={<ShieldCheck className="h-4 w-4 text-[#16835D]" />}
         >
           <div className="grid grid-cols-2 gap-3 text-xs">
-            <div className="rounded-lg border border-[#243149] bg-[#0B1220] p-3">
-              <div className="text-slate-400">free_delivery Fee-Waived Orders</div>
-              <div className="mt-1 text-base font-semibold text-[#22C55E] tabular-nums">
+            <div className="rounded-md border border-[#E7E2DC] bg-[#F8F6F2] p-3">
+              <div className="text-[#687078]">free_delivery Fee-Waived Orders</div>
+              <div className="mt-1 text-base font-semibold text-[#16835D] tabular-nums">
                 {formatPercent(sum.compliance.treatment_compliance_pct)}
               </div>
-              <div className="mt-0.5 text-[11px] text-slate-400">
+              <div className="mt-0.5 text-[11px] text-[#687078]">
                 {formatNumber(sum.compliance.treatment_waived_zero_fee)} of{' '}
                 {formatNumber(sum.compliance.treatment_night_orders)} orders ·{' '}
                 {formatNumber(sum.compliance.treatment_non_waived_gt_zero)} non-zero fee
               </div>
             </div>
-            <div className="rounded-lg border border-[#243149] bg-[#0B1220] p-3">
-              <div className="text-slate-400">Control ₹25 Fee Compliance</div>
-              <div className="mt-1 text-base font-semibold text-[#22C55E] tabular-nums">
+            <div className="rounded-md border border-[#E7E2DC] bg-[#F8F6F2] p-3">
+              <div className="text-[#687078]">Control ₹25 Fee Compliance</div>
+              <div className="mt-1 text-base font-semibold text-[#16835D] tabular-nums">
                 {formatPercent(sum.compliance.control_compliance_pct)}
               </div>
-              <div className="mt-0.5 text-[11px] text-slate-400">
+              <div className="mt-0.5 text-[11px] text-[#687078]">
                 {formatNumber(sum.compliance.control_unexpected_zero_fee)} of{' '}
                 {formatNumber(sum.compliance.control_night_orders)} unexpected zero-fee orders
               </div>
             </div>
           </div>
-          <div className="mt-3 rounded-lg border border-[#243149] bg-[#0B1220] p-3 text-xs text-slate-300 space-y-1">
-            <div className="font-semibold text-slate-200 flex items-center gap-1.5">
-              <Scale className="h-3.5 w-3.5 text-[#8B7CFF]" />
+          <div className="mt-3 rounded-md border border-[#E7E2DC] bg-[#F8F6F2] p-3 text-xs text-[#687078] space-y-1">
+            <div className="font-semibold text-[#202124] flex items-center gap-1.5">
+              <Scale className="h-3.5 w-3.5 text-[#E34234]" />
               Outlier &amp; Sensitivity Robustness Checks
             </div>
             <div>
@@ -804,29 +804,29 @@ export default function ExperimentAnalysisPage() {
         <Card
           title="Statistical Limitations & Methodological Scope"
           subtitle="Boundaries required for honest causal interpretation"
-          action={<AlertCircle className="h-4 w-4 text-[#FBBF24]" />}
+          action={<AlertCircle className="h-4 w-4 text-[#C78727]" />}
         >
-          <ul className="space-y-2.5 text-xs text-slate-300">
+          <ul className="space-y-2.5 text-xs text-[#687078]">
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#22C55E]" />
+              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#16835D]" />
               <span>
                 <strong>Conditional AOV selection:</strong> AOV is computed across night buyers only. Because free delivery increased conversion, buyer composition differs between groups; interpret ITT GMV per assigned user rather than conditional AOV as causal.
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FBBF24]" />
+              <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C78727]" />
               <span>
                 <strong>Habit formation is NOT proven:</strong> Treatment lift decayed sharply from early weeks toward zero by Weeks 7–8. Do not extrapolate an 8-week fee waiver into permanent unsubsidized night habit formation.
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FBBF24]" />
+              <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C78727]" />
               <span>
                 <strong>Network / rider pool interference:</strong> Randomization occurred at customer level within shared 28-store rider zones; surge utilization cannot be observed in isolation from store-level capacity.
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8B7CFF]" />
+              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E34234]" />
               <span>
                 <strong>Post-experiment periods unobserved:</strong> Only 8 post-launch weeks exist; long-term retention after promo expiry is out of sample.
               </span>

@@ -35,10 +35,10 @@ import { fetchCities, fetchCityDetail } from '../services/api';
 import type { CanonicalCity, CityDetailResponse, CityMetricItem } from '../types/analytics';
 
 const CITY_PALETTE: Record<string, string> = {
-  Bengaluru: '#8B7CFF',
-  Mumbai: '#38BDF8',
-  Gurugram: '#22C55E',
-  Hyderabad: '#FBBF24',
+  Bengaluru: '#E34234',
+  Mumbai: '#4775A8',
+  Gurugram: '#16835D',
+  Hyderabad: '#C78727',
 };
 
 export default function CityPerformancePage() {
@@ -124,7 +124,7 @@ export default function CityPerformancePage() {
               className="h-2.5 w-2.5 rounded-full"
               style={{ backgroundColor: CITY_PALETTE[r.city] ?? CHART_COLORS.accent }}
             />
-            <span className="font-semibold text-slate-100">{r.city}</span>
+            <span className="font-semibold text-[#202124]">{r.city}</span>
             <Badge tone="neutral">#{r.rank_by_net_gmv}</Badge>
           </div>
         ),
@@ -141,7 +141,7 @@ export default function CityPerformancePage() {
         header: 'Net GMV',
         align: 'right',
         sortValue: (r) => r.net_gmv,
-        render: (r) => <span className="font-medium text-slate-100">{formatINR(r.net_gmv)}</span>,
+        render: (r) => <span className="font-medium text-[#202124]">{formatINR(r.net_gmv)}</span>,
       },
       {
         key: 'night_orders',
@@ -165,7 +165,7 @@ export default function CityPerformancePage() {
         render: (r) => (
           <span
             className={`font-semibold ${
-              r.night_contribution_margin < 0 ? 'text-[#F87171]' : 'text-[#22C55E]'
+              r.night_contribution_margin < 0 ? 'text-[#B83225]' : 'text-[#16835D]'
             }`}
           >
             {formatSignedINR(r.night_contribution_margin, false)}
@@ -181,8 +181,8 @@ export default function CityPerformancePage() {
           <span
             className={`inline-flex rounded px-1.5 py-0.5 font-semibold ${
               r.night_cm_per_order < 0
-                ? 'bg-[#F87171]/15 text-[#F87171]'
-                : 'bg-[#22C55E]/15 text-[#22C55E]'
+                ? 'bg-[#FCEAE7] text-[#922B21]'
+                : 'bg-[#ECFDF5] text-[#16835D]'
             }`}
           >
             {formatSignedINR(r.night_cm_per_order, true)}
@@ -292,7 +292,7 @@ export default function CityPerformancePage() {
                 <CartesianGrid stroke={CHART_COLORS.grid} strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="city" stroke={CHART_COLORS.axis} fontSize={12} />
                 <YAxis stroke={CHART_COLORS.axis} fontSize={11} tickFormatter={(v) => `₹${v}`} />
-                <ReferenceLine y={0} stroke="#475569" />
+                <ReferenceLine y={0} stroke="#D5CFC7" />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: CHART_COLORS.tooltipBg,
@@ -322,7 +322,7 @@ export default function CityPerformancePage() {
                 <CartesianGrid stroke={CHART_COLORS.grid} strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="city" stroke={CHART_COLORS.axis} fontSize={12} />
                 <YAxis stroke={CHART_COLORS.axis} fontSize={11} tickFormatter={(v) => `₹${v}`} />
-                <ReferenceLine y={0} stroke="#475569" />
+                <ReferenceLine y={0} stroke="#D5CFC7" />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: CHART_COLORS.tooltipBg,
@@ -446,7 +446,7 @@ export default function CityPerformancePage() {
             <button
               type="button"
               onClick={() => setPickedCity('')}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#243149] bg-[#111A2B] px-2.5 py-1 text-xs text-slate-300 hover:text-white"
+              className="inline-flex items-center gap-1 rounded-md border border-[#E7E2DC] bg-white px-2.5 py-1 text-xs text-[#202124] hover:border-[#E34234] hover:text-[#E34234]"
             >
               <X className="h-3.5 w-3.5" />
               Close Detail
@@ -454,15 +454,15 @@ export default function CityPerformancePage() {
           }
         >
           {!activeDetailData && (allHourlyQ.loading || detailQ.loading) ? (
-            <div className="py-8 text-center text-xs text-slate-400">
+            <div className="py-8 text-center text-xs text-[#687078]">
               Loading {selectedCity} hourly and weekly drill-down...
             </div>
           ) : detailQ.error && !activeDetailData ? (
             <ErrorState message={detailQ.error} onRetry={detailQ.refetch} />
           ) : activeDetailData ? (
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-              <div className="rounded-lg border border-[#243149] bg-[#111A2B] p-4">
-                <h3 className="mb-3 text-xs font-semibold text-slate-200 uppercase">
+              <div className="rounded-lg border border-[#E7E2DC] bg-white p-4">
+                <h3 className="mb-3 text-xs font-semibold text-[#202124] uppercase">
                   {selectedCity} — Hourly Contribution Margin / Order (IST)
                 </h3>
                 <div className="h-64 w-full">
@@ -471,7 +471,7 @@ export default function CityPerformancePage() {
                       <CartesianGrid stroke={CHART_COLORS.grid} strokeDasharray="3 3" vertical={false} />
                       <XAxis dataKey="hour_key" stroke={CHART_COLORS.axis} fontSize={11} tickFormatter={(h) => `${h}h`} />
                       <YAxis stroke={CHART_COLORS.axis} fontSize={11} tickFormatter={(v) => `₹${v}`} />
-                      <ReferenceLine y={0} stroke="#475569" />
+                      <ReferenceLine y={0} stroke="#D5CFC7" />
                       <Tooltip
                         contentStyle={{
                           backgroundColor: CHART_COLORS.tooltipBg,
@@ -500,8 +500,8 @@ export default function CityPerformancePage() {
                 </div>
               </div>
 
-              <div className="rounded-lg border border-[#243149] bg-[#111A2B] p-4">
-                <h3 className="mb-3 text-xs font-semibold text-slate-200 uppercase">
+              <div className="rounded-lg border border-[#E7E2DC] bg-white p-4">
+                <h3 className="mb-3 text-xs font-semibold text-[#202124] uppercase">
                   {selectedCity} — Weekly Night vs Total Orders
                 </h3>
                 <div className="h-64 w-full">

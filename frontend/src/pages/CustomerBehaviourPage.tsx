@@ -50,7 +50,7 @@ interface CohortRow {
   offsets: Record<number, number>;
 }
 
-const SEGMENT_COLORS = ['#8B7CFF', '#38BDF8', '#22C55E', '#64748B'];
+const SEGMENT_COLORS = ['#E34234', '#4775A8', '#16835D', '#93999E'];
 
 export default function CustomerBehaviourPage() {
   const { filters, periodSummaryLabel } = useFilters();
@@ -92,11 +92,11 @@ export default function CustomerBehaviourPage() {
 
   const overlapCols: ColumnDef<OverlapGroupStats>[] = useMemo(
     () => [
-      { key: 'group', header: 'Customer Population', render: (r) => <span className="font-semibold text-slate-100">{r.group}</span> },
+      { key: 'group', header: 'Customer Population', render: (r) => <span className="font-semibold text-[#202124]">{r.group}</span> },
       { key: 'customers', header: 'Customers', align: 'right', render: (r) => `${formatNumber(r.customers)} (${formatPercent(r.customer_share_pct)})` },
       { key: 'daytime_active_customers', header: 'Daytime Active', align: 'right', render: (r) => formatNumber(r.daytime_active_customers) },
       { key: 'daytime_conversion_pct', header: 'Day Conv %', align: 'right', render: (r) => formatPercent(r.daytime_conversion_pct) },
-      { key: 'daytime_orders_per_customer', header: 'Day Orders / User', align: 'right', render: (r) => <span className="font-semibold text-[#8B7CFF]">{r.daytime_orders_per_customer.toFixed(4)}</span> },
+      { key: 'daytime_orders_per_customer', header: 'Day Orders / User', align: 'right', render: (r) => <span className="font-semibold text-[#E34234]">{r.daytime_orders_per_customer.toFixed(4)}</span> },
       { key: 'daytime_gmv_per_customer', header: 'Day GMV / User', align: 'right', render: (r) => formatINR(r.daytime_gmv_per_customer, true) },
       { key: 'daytime_aov', header: 'Day AOV', align: 'right', render: (r) => formatINR(r.daytime_aov, true) },
       { key: 'repeat_daytime_pct', header: 'Day Repeat %', align: 'right', render: (r) => formatPercent(r.repeat_daytime_pct) },
@@ -106,7 +106,7 @@ export default function CustomerBehaviourPage() {
 
   const segmentCols: ColumnDef<ChannelPartitionRow>[] = useMemo(
     () => [
-      { key: 'segment', header: 'Behavioural Segment', render: (r) => <span className="font-semibold text-slate-100">{r.segment}</span> },
+      { key: 'segment', header: 'Behavioural Segment', render: (r) => <span className="font-semibold text-[#202124]">{r.segment}</span> },
       { key: 'customers', header: 'Customers', align: 'right', sortValue: (r) => r.customers, render: (r) => `${formatNumber(r.customers)} (${r.customer_share_pct.toFixed(1)}%)` },
       { key: 'delivered_orders', header: 'Orders', align: 'right', sortValue: (r) => r.delivered_orders, render: (r) => formatNumber(r.delivered_orders) },
       { key: 'gmv', header: 'Gross GMV', align: 'right', sortValue: (r) => r.gmv, render: (r) => formatINR(r.gmv) },
@@ -120,7 +120,7 @@ export default function CustomerBehaviourPage() {
         align: 'right',
         sortValue: (r) => r.variable_contribution_margin,
         render: (r) => (
-          <span className={r.variable_contribution_margin >= 0 ? 'text-[#22C55E] font-medium' : 'text-[#F87171]'}>
+          <span className={r.variable_contribution_margin >= 0 ? 'text-[#16835D] font-medium' : 'text-[#B83225]'}>
             {formatSignedINR(r.variable_contribution_margin, false)}
           </span>
         ),
@@ -131,8 +131,8 @@ export default function CustomerBehaviourPage() {
 
   const rfmCols: ColumnDef<RfmSegmentRow>[] = useMemo(
     () => [
-      { key: 'rfm_segment', header: 'RFM Segment', render: (r) => <span className="font-semibold text-slate-100">{r.rfm_segment}</span> },
-      { key: 'rule_summary', header: 'Quintile Rule', render: (r) => <span className="text-[11px] font-mono text-slate-400">{r.rule_summary}</span> },
+      { key: 'rfm_segment', header: 'RFM Segment', render: (r) => <span className="font-semibold text-[#202124]">{r.rfm_segment}</span> },
+      { key: 'rule_summary', header: 'Quintile Rule', render: (r) => <span className="text-[11px] font-mono text-[#687078]">{r.rule_summary}</span> },
       { key: 'customers', header: 'Buyers', align: 'right', sortValue: (r) => r.customers, render: (r) => `${formatNumber(r.customers)} (${r.buyer_share_pct.toFixed(1)}%)` },
       { key: 'avg_recency_days', header: 'Avg Recency', align: 'right', render: (r) => `${r.avg_recency_days.toFixed(1)}d` },
       { key: 'avg_frequency', header: 'Avg Freq', align: 'right', render: (r) => r.avg_frequency.toFixed(2) },
@@ -144,7 +144,7 @@ export default function CustomerBehaviourPage() {
 
   const cohortSummaryCols: ColumnDef<CohortSummaryRow>[] = useMemo(
     () => [
-      { key: 'cohort_week', header: 'Cohort', render: (r) => <span className="font-semibold text-slate-100">Week {r.cohort_week}</span> },
+      { key: 'cohort_week', header: 'Cohort', render: (r) => <span className="font-semibold text-[#202124]">Week {r.cohort_week}</span> },
       { key: 'week_start', header: 'Week Start', render: (r) => r.week_start },
       { key: 'cohort_size', header: 'Cohort Size', align: 'right', render: (r) => formatNumber(r.cohort_size) },
       {
@@ -159,7 +159,7 @@ export default function CustomerBehaviourPage() {
         align: 'right',
         render: (r) => (r.week2_retention_pct !== null ? `${r.week2_retention_pct.toFixed(1)}%` : <Badge tone="neutral">Not Eligible</Badge>),
       },
-      { key: 'repeat_purchase_pct', header: 'Repeat Purchase %', align: 'right', render: (r) => <span className="text-[#22C55E] font-medium">{r.repeat_purchase_pct.toFixed(1)}%</span> },
+      { key: 'repeat_purchase_pct', header: 'Repeat Purchase %', align: 'right', render: (r) => <span className="text-[#16835D] font-medium">{r.repeat_purchase_pct.toFixed(1)}%</span> },
       { key: 'reactivated_users', header: 'Reactivated', align: 'right', render: (r) => formatNumber(r.reactivated_users) },
     ],
     [],
@@ -255,8 +255,8 @@ export default function CustomerBehaviourPage() {
             rowKey={(r) => r.group}
           />
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 pt-2">
-            <div className="rounded-lg border border-[#243149] bg-[#0B1220] p-4">
-              <div className="mb-2 text-xs font-semibold text-slate-200">
+            <div className="rounded-lg border border-[#E7E2DC] bg-[#F8F6F2] p-4">
+              <div className="mb-2 text-xs font-semibold text-[#202124]">
                 Channel Overlap Partition (Mutually Exclusive · N = {formatNumber(segData.total_customers)})
               </div>
               <div className="h-56 w-full">
@@ -285,8 +285,8 @@ export default function CustomerBehaviourPage() {
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#243149] bg-[#0B1220] p-4">
-              <div className="mb-2 text-xs font-semibold text-slate-200">
+            <div className="rounded-lg border border-[#E7E2DC] bg-[#F8F6F2] p-4">
+              <div className="mb-2 text-xs font-semibold text-[#202124]">
                 Gross GMV &amp; Order Frequency by Channel Segment
               </div>
               <div className="h-56 w-full">
@@ -318,7 +318,7 @@ export default function CustomerBehaviourPage() {
       <Card
         title="Behavioural Customer Segmentation"
         subtitle={`High-frequency night threshold derived empirically at P90 (>=${segData.high_frequency_threshold_orders} night orders). ${segData.accounting_note}`}
-        action={<Layers className="h-4 w-4 text-[#8B7CFF]" />}
+        action={<Layers className="h-4 w-4 text-[#E34234]" />}
       >
         <div className="space-y-4">
           <DataTable
@@ -417,7 +417,7 @@ export default function CustomerBehaviourPage() {
                   contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 12 }}
                 />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="cohort_size" name="Cohort Size" fill={CHART_COLORS.cyan} radius={[4, 4, 0, 0]} maxBarSize={42} isAnimationActive={false} />
+                <Bar dataKey="cohort_size" name="Cohort Size" fill={CHART_COLORS.slate} radius={[4, 4, 0, 0]} maxBarSize={42} isAnimationActive={false} />
                 <Bar dataKey="reactivated_users" name="Reactivated Users" fill={CHART_COLORS.warning} radius={[4, 4, 0, 0]} maxBarSize={42} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
@@ -433,7 +433,7 @@ export default function CustomerBehaviourPage() {
           <div className="overflow-x-auto">
             <table className="min-w-full border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[#243149] text-[11px] text-slate-400 uppercase">
+                <tr className="border-b border-[#E7E2DC] text-[11px] text-[#687078] uppercase">
                   <th className="px-3 py-2 text-left">Cohort Week</th>
                   <th className="px-3 py-2 text-right">Cohort Size</th>
                   {cohortMatrix.offsets.map((off) => (
@@ -443,28 +443,28 @@ export default function CustomerBehaviourPage() {
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#243149]/60">
+              <tbody className="divide-y divide-[#E7E2DC]">
                 {cohortMatrix.rows.map((row) => (
                   <tr key={row.cohort_week}>
-                    <td className="px-3 py-2 font-semibold text-slate-200">Week {row.cohort_week}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-slate-300">
+                    <td className="px-3 py-2 font-semibold text-[#202124]">Week {row.cohort_week}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[#687078]">
                       {formatNumber(row.cohort_size)}
                     </td>
                     {cohortMatrix.offsets.map((off) => {
                       const pct = row.offsets[off];
                       if (pct === undefined) {
                         return (
-                          <td key={off} className="px-3 py-2 text-center text-slate-600" title="Future period not yet eligible">
+                          <td key={off} className="px-3 py-2 text-center text-[#93999E] bg-[#F8F6F2]/60" title="Future period not yet eligible">
                             —
                           </td>
                         );
                       }
-                      const alpha = off === 0 ? 0.5 : Math.min(0.65, 0.1 + pct / 100);
+                      const alpha = off === 0 ? 0.28 : Math.min(0.25, 0.06 + pct / 240);
                       return (
                         <td
                           key={off}
-                          className="px-3 py-2 text-center font-medium tabular-nums text-slate-100 border border-[#080D19]"
-                          style={{ backgroundColor: `rgba(139, 124, 255, ${alpha.toFixed(2)})` }}
+                          className="px-3 py-2 text-center font-medium tabular-nums text-[#202124] border border-[#FFFFFF]"
+                          style={{ backgroundColor: `rgba(227, 66, 52, ${alpha.toFixed(2)})` }}
                         >
                           {pct.toFixed(1)}%
                         </td>
@@ -495,12 +495,12 @@ export default function CustomerBehaviourPage() {
         }
       >
         <div className="space-y-4">
-          <div className="rounded-lg border border-[#243149] bg-[#0B1220] px-3.5 py-2.5 text-xs text-slate-300">
+          <div className="rounded-lg border border-[#E7E2DC] bg-[#F8F6F2] px-3.5 py-2.5 text-xs text-[#687078]">
             {rfmData.disclaimer}
           </div>
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            <div className="rounded-lg border border-[#243149] bg-[#0B1220] p-4">
-              <div className="mb-2 text-xs font-semibold text-slate-200">RFM Segment Sizes (Active Buyers)</div>
+            <div className="rounded-lg border border-[#E7E2DC] bg-[#F8F6F2] p-4">
+              <div className="mb-2 text-xs font-semibold text-[#202124]">RFM Segment Sizes (Active Buyers)</div>
               <div className="h-60 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={rfmData.segments} margin={{ top: 8, right: 16, left: 0, bottom: 18 }}>
@@ -517,8 +517,8 @@ export default function CustomerBehaviourPage() {
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#243149] bg-[#0B1220] p-4">
-              <div className="mb-2 text-xs font-semibold text-slate-200">Buyer Recency Distribution (Days Since Latest Order)</div>
+            <div className="rounded-lg border border-[#E7E2DC] bg-[#F8F6F2] p-4">
+              <div className="mb-2 text-xs font-semibold text-[#202124]">Buyer Recency Distribution (Days Since Latest Order)</div>
               <div className="h-60 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={rfmData.recency_histogram} margin={{ top: 8, right: 16, left: 0, bottom: 5 }}>
@@ -529,7 +529,7 @@ export default function CustomerBehaviourPage() {
                       contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 12 }}
                       formatter={(v) => [formatNumber(toScalarNumber(v)), 'Buyers']}
                     />
-                    <Bar dataKey="customers" fill={CHART_COLORS.cyan} radius={[4, 4, 0, 0]} maxBarSize={44} isAnimationActive={false} />
+                    <Bar dataKey="customers" fill={CHART_COLORS.slate} radius={[4, 4, 0, 0]} maxBarSize={44} isAnimationActive={false} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

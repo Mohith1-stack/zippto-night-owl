@@ -47,14 +47,14 @@ export function AppLayout({ children }: { children: ReactNode }) {
   const usingFallback = health?.analytics_source === 'local_sqlite_test_db';
 
   const dbBadge = !health ? (
-    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#243149] bg-[#172238] px-2.5 py-1 text-[11px] text-slate-400">
-      <span className="h-1.5 w-1.5 rounded-full bg-slate-500" />
+    <span className="inline-flex items-center gap-1.5 rounded border border-[#E7E2DC] bg-[#F8F6F2] px-2.5 py-1 text-[11px] text-[#687078]">
+      <span className="h-1.5 w-1.5 rounded-full bg-[#93999E]" />
       Checking DB...
     </span>
   ) : dbConnected ? (
     <span
       title={health.database_detail}
-      className="inline-flex items-center gap-1.5 rounded-md border border-[#22C55E]/35 bg-[#22C55E]/10 px-2.5 py-1 text-[11px] font-medium text-[#22C55E]"
+      className="inline-flex items-center gap-1.5 rounded border border-[#16835D]/30 bg-[#ECFDF5] px-2.5 py-1 text-[11px] font-medium text-[#16835D]"
     >
       <Database className="h-3 w-3" />
       PostgreSQL Connected
@@ -62,7 +62,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
   ) : (
     <span
       title={`PostgreSQL disconnected (${health.database_detail}). Serving verified warehouse via ${health.analytics_source}.`}
-      className="inline-flex items-center gap-1.5 rounded-md border border-[#FBBF24]/35 bg-[#FBBF24]/10 px-2.5 py-1 text-[11px] font-medium text-[#FBBF24]"
+      className="inline-flex items-center gap-1.5 rounded border border-[#C78727]/35 bg-[#FEF8EE] px-2.5 py-1 text-[11px] font-medium text-[#9A6311]"
     >
       <Database className="h-3 w-3" />
       PG Disconnected · {usingFallback ? 'Local Warehouse DB' : 'Unavailable'}
@@ -78,33 +78,33 @@ export function AppLayout({ children }: { children: ReactNode }) {
     Boolean(filters.experimentGroup);
 
   return (
-    <div className="min-h-screen bg-[#080D19] text-slate-100 flex">
+    <div className="min-h-screen bg-[#F8F6F2] text-[#202124] flex">
       {/* Mobile Sidebar Backdrop */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/60 lg:hidden"
+          className="fixed inset-0 z-40 bg-[#202124]/30 lg:hidden"
           onClick={() => setMobileOpen(false)}
         />
       )}
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-[#243149] bg-[#0B1220] transition-all duration-200 lg:static ${
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-[#E7E2DC] bg-white transition-all duration-150 lg:static ${
           collapsed ? 'lg:w-[74px]' : 'lg:w-64'
         } ${mobileOpen ? 'translate-x-0 w-64' : '-translate-x-full lg:translate-x-0'}`}
       >
-        <div className="flex h-16 items-center justify-between border-b border-[#243149] px-4">
+        <div className="flex h-16 items-center justify-between border-b border-[#E7E2DC] px-4">
           <div className={`flex items-center gap-2.5 overflow-hidden ${collapsed ? 'lg:justify-center lg:w-full' : ''}`}>
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#8B7CFF]/40 bg-[#8B7CFF]/15 text-[#8B7CFF]">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#E34234] text-white">
               <Moon className="h-4 w-4" />
             </div>
             {!collapsed && (
               <div className="min-w-0">
-                <div className="truncate text-xs font-bold tracking-wider text-slate-100 uppercase">
-                  ZIPPTO NIGHT OWL
+                <div className="truncate text-sm font-bold tracking-tight text-[#202124]">
+                  ZIPPTO
                 </div>
-                <div className="truncate text-[10px] text-slate-400">
-                  Late-Night Analytics
+                <div className="truncate text-[11px] font-medium text-[#687078]">
+                  Night Owl
                 </div>
               </div>
             )}
@@ -112,14 +112,14 @@ export function AppLayout({ children }: { children: ReactNode }) {
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="rounded p-1 text-slate-400 hover:bg-[#172238] hover:text-slate-100 lg:hidden"
+            className="rounded p-1 text-[#687078] hover:bg-[#F1EEE9] hover:text-[#202124] lg:hidden"
             aria-label="Close navigation menu"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <nav className="flex-1 space-y-1 overflow-y-auto px-2.5 py-4" aria-label="Primary navigation">
+        <nav className="flex-1 space-y-0.5 overflow-y-auto px-2.5 py-4" aria-label="Primary navigation">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             return (
@@ -129,40 +129,48 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 onClick={() => setMobileOpen(false)}
                 title={collapsed ? item.label : undefined}
                 className={({ isActive }) =>
-                  `group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-xs font-medium transition-colors ${
+                  `group relative flex items-center gap-3 rounded-md px-3 py-2 text-xs font-medium transition-colors duration-150 ${
                     isActive
-                      ? 'border border-[#8B7CFF]/40 bg-[#8B7CFF]/15 text-white'
-                      : 'border border-transparent text-slate-400 hover:bg-[#172238] hover:text-slate-100'
+                      ? 'border-l-[3px] border-[#E34234] bg-[#FFF4F1] text-[#922B21] font-semibold'
+                      : 'border-l-[3px] border-transparent text-[#687078] hover:bg-[#F8F6F2] hover:text-[#202124]'
                   } ${collapsed ? 'lg:justify-center lg:px-2' : ''}`
                 }
               >
-                <Icon className="h-4 w-4 shrink-0" />
-                {!collapsed && <span className="truncate">{item.label}</span>}
+                {({ isActive }) => (
+                  <>
+                    <Icon
+                      className={`h-4 w-4 shrink-0 ${
+                        isActive ? 'text-[#E34234]' : 'text-[#687078] group-hover:text-[#202124]'
+                      }`}
+                    />
+                    {!collapsed && <span className="truncate">{item.label}</span>}
+                  </>
+                )}
               </NavLink>
             );
           })}
         </nav>
 
-        <div className="border-t border-[#243149] p-3">
+        <div className="border-t border-[#E7E2DC] p-3">
           {!collapsed && (
-            <div className="mb-3 rounded-lg border border-[#243149] bg-[#111A2B] p-2.5 text-[11px] text-slate-400">
-              <div className="font-medium text-slate-200">Night Window (IST)</div>
+            <div className="mb-3 rounded-md border border-[#E7E2DC] bg-[#F8F6F2] p-2.5 text-[11px] text-[#687078]">
+              <div className="font-medium text-[#202124]">Night Window (IST)</div>
               <div className="mt-0.5">00:00–03:59 Asia/Kolkata</div>
-              <div className="mt-0.5 text-[10px] text-slate-500">Launch: 2026-09-28</div>
+              <div className="mt-0.5 text-[10px] text-[#93999E]">Launch: 2026-09-28</div>
             </div>
           )}
           <button
             type="button"
             onClick={() => setCollapsed((c) => !c)}
             title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="hidden w-full items-center justify-center gap-2 rounded-lg border border-[#243149] bg-[#111A2B] px-2.5 py-2 text-xs text-slate-300 hover:border-[#8B7CFF]/50 hover:text-white lg:flex"
+            className="hidden w-full items-center justify-center gap-2 rounded-md border border-[#E7E2DC] bg-white px-2.5 py-1.5 text-xs text-[#687078] transition-colors hover:border-[#E34234] hover:text-[#202124] lg:flex"
           >
             {collapsed ? (
               <ChevronRight className="h-4 w-4" />
             ) : (
               <>
                 <ChevronLeft className="h-4 w-4" />
-                <span>Collapse Sidebar</span>
+                <span>Collapse</span>
               </>
             )}
           </button>
@@ -172,45 +180,45 @@ export function AppLayout({ children }: { children: ReactNode }) {
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Header */}
-        <header className="sticky top-0 z-30 border-b border-[#243149] bg-[#0B1220]/95 backdrop-blur">
+        <header className="sticky top-0 z-30 border-b border-[#E7E2DC] bg-white">
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
-                className="rounded-lg border border-[#243149] bg-[#172238] p-2 text-slate-300 hover:text-white lg:hidden"
+                className="rounded-md border border-[#E7E2DC] bg-white p-2 text-[#687078] hover:border-[#E34234] hover:text-[#202124] lg:hidden"
                 aria-label="Open navigation menu"
               >
                 <Menu className="h-4 w-4" />
               </button>
               <div>
-                <h1 className="text-base font-semibold tracking-tight text-slate-100 sm:text-lg">
+                <h1 className="text-base font-semibold tracking-tight text-[#202124] sm:text-lg">
                   {activeNav.label}
                 </h1>
-                <p className="text-xs text-slate-400">{activeNav.subtitle}</p>
+                <p className="text-xs text-[#687078]">{activeNav.subtitle}</p>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
               {dbBadge}
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-[#243149] bg-[#172238] px-2.5 py-1 text-[11px] text-slate-300">
-                <Calendar className="h-3 w-3 text-[#8B7CFF]" />
+              <span className="inline-flex items-center gap-1.5 rounded border border-[#E7E2DC] bg-[#F8F6F2] px-2.5 py-1 text-[11px] text-[#202124]">
+                <Calendar className="h-3 w-3 text-[#E34234]" />
                 {periodSummaryLabel}
               </span>
             </div>
           </div>
 
           {/* Global Filter Bar */}
-          <div className="flex flex-wrap items-center gap-2 border-t border-[#243149]/80 bg-[#080D19]/80 px-4 py-2.5 sm:px-6">
+          <div className="flex flex-wrap items-center gap-2 border-t border-[#E7E2DC] bg-[#F8F6F2] px-4 py-2 sm:px-6">
             {/* Period Preset */}
-            <div className="inline-flex rounded-lg border border-[#243149] bg-[#111A2B] p-0.5 text-xs">
+            <div className="inline-flex rounded-md border border-[#E7E2DC] bg-white p-0.5 text-xs">
               <button
                 type="button"
                 onClick={() => setPeriod('since_launch')}
-                className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
+                className={`rounded px-2.5 py-1 font-medium transition-colors duration-150 ${
                   filters.period === 'since_launch' && !filters.week
-                    ? 'bg-[#8B7CFF] text-white'
-                    : 'text-slate-400 hover:text-slate-100'
+                    ? 'bg-[#E34234] text-white'
+                    : 'text-[#687078] hover:text-[#202124]'
                 }`}
               >
                 Since Launch (8 Wks)
@@ -218,10 +226,10 @@ export function AppLayout({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={() => setPeriod('all_16_weeks')}
-                className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
+                className={`rounded px-2.5 py-1 font-medium transition-colors duration-150 ${
                   filters.period === 'all_16_weeks' && !filters.week
-                    ? 'bg-[#8B7CFF] text-white'
-                    : 'text-slate-400 hover:text-slate-100'
+                    ? 'bg-[#E34234] text-white'
+                    : 'text-[#687078] hover:text-[#202124]'
                 }`}
               >
                 All 16 Weeks
@@ -233,7 +241,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
               aria-label="Filter by city"
               value={filters.city}
               onChange={(e) => updateFilter('city', e.target.value as CanonicalCity | '')}
-              className="rounded-lg border border-[#243149] bg-[#111A2B] px-2.5 py-1.5 text-xs text-slate-200 focus:border-[#8B7CFF] focus:outline-none"
+              className="rounded-md border border-[#E7E2DC] bg-white px-2.5 py-1.5 text-xs text-[#202124] focus:border-[#E34234] focus:outline-none"
             >
               <option value="">All Cities (4)</option>
               {CITIES.map((c) => (
@@ -248,7 +256,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
               aria-label="Filter by week"
               value={filters.week}
               onChange={(e) => updateFilter('week', e.target.value)}
-              className="rounded-lg border border-[#243149] bg-[#111A2B] px-2.5 py-1.5 text-xs text-slate-200 focus:border-[#8B7CFF] focus:outline-none"
+              className="rounded-md border border-[#E7E2DC] bg-white px-2.5 py-1.5 text-xs text-[#202124] focus:border-[#E34234] focus:outline-none"
             >
               <option value="">All Weeks in Period</option>
               {Array.from({ length: 16 }, (_, idx) => idx + 1).map((w) => (
@@ -263,7 +271,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
               aria-label="Filter by hour band"
               value={filters.hourBand}
               onChange={(e) => updateFilter('hourBand', e.target.value)}
-              className="rounded-lg border border-[#243149] bg-[#111A2B] px-2.5 py-1.5 text-xs text-slate-200 focus:border-[#8B7CFF] focus:outline-none"
+              className="rounded-md border border-[#E7E2DC] bg-white px-2.5 py-1.5 text-xs text-[#202124] focus:border-[#E34234] focus:outline-none"
             >
               <option value="">All Hour Bands</option>
               {HOUR_BAND_OPTIONS.map((hb) => (
@@ -280,7 +288,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
               onChange={(e) =>
                 updateFilter('experimentGroup', e.target.value as ExperimentGroup | '')
               }
-              className="rounded-lg border border-[#243149] bg-[#111A2B] px-2.5 py-1.5 text-xs text-slate-200 focus:border-[#8B7CFF] focus:outline-none"
+              className="rounded-md border border-[#E7E2DC] bg-white px-2.5 py-1.5 text-xs text-[#202124] focus:border-[#E34234] focus:outline-none"
             >
               <option value="">All Exp Groups</option>
               <option value="free_delivery">free_delivery</option>
@@ -294,15 +302,15 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 aria-label="Start date"
                 value={filters.startDate}
                 onChange={(e) => updateFilter('startDate', e.target.value)}
-                className="rounded-lg border border-[#243149] bg-[#111A2B] px-2 py-1 text-xs text-slate-200 focus:border-[#8B7CFF] focus:outline-none"
+                className="rounded-md border border-[#E7E2DC] bg-white px-2 py-1 text-xs text-[#202124] focus:border-[#E34234] focus:outline-none"
               />
-              <span className="text-slate-500">to</span>
+              <span className="text-[#93999E]">to</span>
               <input
                 type="date"
                 aria-label="End date"
                 value={filters.endDate}
                 onChange={(e) => updateFilter('endDate', e.target.value)}
-                className="rounded-lg border border-[#243149] bg-[#111A2B] px-2 py-1 text-xs text-slate-200 focus:border-[#8B7CFF] focus:outline-none"
+                className="rounded-md border border-[#E7E2DC] bg-white px-2 py-1 text-xs text-[#202124] focus:border-[#E34234] focus:outline-none"
               />
             </div>
 
@@ -310,7 +318,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#243149] bg-[#172238] px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:border-[#8B7CFF] hover:text-white"
+                className="inline-flex items-center gap-1 rounded-md border border-[#E7E2DC] bg-white px-2.5 py-1.5 text-xs font-medium text-[#202124] transition-colors hover:border-[#E34234] hover:text-[#E34234]"
               >
                 <RotateCcw className="h-3 w-3" />
                 Reset
@@ -318,7 +326,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
             )}
 
             {dateError && (
-              <span className="text-xs font-medium text-[#F87171]">{dateError}</span>
+              <span className="text-xs font-medium text-[#B83225]">{dateError}</span>
             )}
           </div>
         </header>
@@ -326,7 +334,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
         {/* Page Container */}
         <main className="mx-auto w-full max-w-[1600px] flex-1 p-4 sm:p-6">
           {dateError ? (
-            <div className="rounded-xl border border-[#F87171]/40 bg-[#111A2B] p-6 text-sm text-[#F87171]">
+            <div className="rounded-lg border border-[#B83225]/35 bg-[#FFF4F1] p-6 text-sm text-[#922B21]">
               Invalid date selection: {dateError} Adjust Start Date or End Date or click Reset.
             </div>
           ) : (

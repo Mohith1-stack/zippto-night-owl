@@ -46,10 +46,10 @@ import type {
 } from '../types/analytics';
 
 const CITY_COLORS: Record<string, string> = {
-  Bengaluru: '#8B7CFF',
-  Mumbai: '#38BDF8',
-  Gurugram: '#22C55E',
-  Hyderabad: '#FBBF24',
+  Bengaluru: '#E34234',
+  Mumbai: '#4775A8',
+  Gurugram: '#16835D',
+  Hyderabad: '#C78727',
 };
 
 export default function ForecastingPage() {
@@ -140,7 +140,7 @@ export default function ForecastingPage() {
         sortValue: (r) => r.display_name,
         render: (r) => (
           <div className="flex items-center gap-2">
-            <span className="font-medium text-slate-100">{r.display_name}</span>
+            <span className="font-medium text-[#202124]">{r.display_name}</span>
             {r.model_name === perfQ.data?.selected_model && (
               <Badge tone="positive">Selected</Badge>
             )}
@@ -166,7 +166,7 @@ export default function ForecastingPage() {
         header: 'WAPE %',
         align: 'right',
         sortValue: (r) => r.wape_pct,
-        render: (r) => <span className="font-semibold text-slate-100">{r.wape_pct.toFixed(2)}%</span>,
+        render: (r) => <span className="font-semibold text-[#202124]">{r.wape_pct.toFixed(2)}%</span>,
       },
       {
         key: 'mase',
@@ -181,7 +181,7 @@ export default function ForecastingPage() {
         align: 'right',
         sortValue: (r) => r.bias,
         render: (r) => (
-          <span className={Math.abs(r.bias) > 10 ? 'text-[#FBBF24]' : 'text-[#22C55E]'}>
+          <span className={Math.abs(r.bias) > 10 ? 'text-[#C78727]' : 'text-[#16835D]'}>
             {r.bias >= 0 ? '+' : ''}
             {r.bias.toFixed(2)}
           </span>
@@ -229,7 +229,7 @@ export default function ForecastingPage() {
   return (
     <div className="space-y-6">
       {/* Forecast Controls & Baseline Assumption Banner */}
-      <div className="flex flex-col justify-between gap-4 rounded-xl border border-[#8B7CFF]/35 bg-[#111A2B] p-4 lg:flex-row lg:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-md border border-[#E7E2DC] border-l-[3px] border-l-[#E34234] bg-[#FFFFFF] p-4 shadow-sm lg:flex-row lg:items-center">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone={scenario === 'baseline' ? 'accent' : 'warning'}>
@@ -242,20 +242,20 @@ export default function ForecastingPage() {
               City Sum Reconciled: {fcCities.reconciled_total_equals_city_sum ? 'True' : 'False'}
             </Badge>
           </div>
-          <p className="text-xs text-slate-300">
+          <p className="text-xs text-[#687078]">
             Training Window: <strong>{fc.training_start_date}</strong> to <strong>{fc.training_end_date}</strong> ({fc.training_days} days; pre-launch zero nights excluded) · Historical Forecast Horizon: <strong>{fc.forecast_start_date}</strong> to <strong>{fc.forecast_end_date}</strong> ({fc.horizon_days} days) · Cumulative PIs from full simulated paths
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <div className="inline-flex rounded-lg border border-[#243149] bg-[#0B1220] p-0.5 text-xs">
+          <div className="inline-flex rounded-lg border border-[#E7E2DC] bg-[#F8F6F2] p-0.5 text-xs">
             {([7, 14, 21, 28] as ForecastHorizon[]).map((h) => (
               <button
                 key={h}
                 type="button"
                 onClick={() => setHorizonDays(h)}
                 className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
-                  horizonDays === h ? 'bg-[#8B7CFF] text-white' : 'text-slate-400 hover:text-slate-100'
+                  horizonDays === h ? 'bg-[#E34234] text-white' : 'text-[#687078] hover:text-[#202124]'
                 }`}
               >
                 {h}d
@@ -267,7 +267,7 @@ export default function ForecastingPage() {
             aria-label="Select forecast scenario"
             value={scenario}
             onChange={(e) => setScenario(e.target.value as ForecastScenario)}
-            className="rounded-lg border border-[#243149] bg-[#0B1220] px-2.5 py-1.5 text-xs text-slate-200 focus:border-[#8B7CFF] focus:outline-none"
+            className="rounded-lg border border-[#E7E2DC] bg-[#F8F6F2] px-2.5 py-1.5 text-xs text-[#202124] focus:border-[#E34234] focus:outline-none"
           >
             <option value="baseline">Baseline Projection</option>
             <option value="promo_expiry_minus_10pct">Scenario: -10% Promo Expiry</option>
@@ -351,7 +351,7 @@ export default function ForecastingPage() {
                   type="monotone"
                   dataKey="actual_orders"
                   name="Observed Night Orders"
-                  stroke={CHART_COLORS.cyan}
+                  stroke="#202124"
                   strokeWidth={2}
                   dot={false}
                   isAnimationActive={false}
@@ -397,23 +397,23 @@ export default function ForecastingPage() {
                   type="monotone"
                   dataKey="pi_95_high"
                   name="95% Upper"
-                  stroke="rgba(139,124,255,0.35)"
-                  fill="rgba(139,124,255,0.12)"
+                  stroke="rgba(227,66,52,0.22)"
+                  fill="rgba(227,66,52,0.08)"
                   isAnimationActive={false}
                 />
                 <Area
                   type="monotone"
                   dataKey="pi_80_high"
                   name="80% Upper"
-                  stroke="rgba(56,189,248,0.4)"
-                  fill="rgba(56,189,248,0.15)"
+                  stroke="rgba(227,66,52,0.45)"
+                  fill="rgba(227,66,52,0.18)"
                   isAnimationActive={false}
                 />
                 <Line
                   type="monotone"
                   dataKey="pi_95_low"
                   name="95% Lower"
-                  stroke="rgba(139,124,255,0.5)"
+                  stroke="rgba(227,66,52,0.3)"
                   strokeDasharray="3 3"
                   dot={false}
                   isAnimationActive={false}
@@ -422,7 +422,7 @@ export default function ForecastingPage() {
                   type="monotone"
                   dataKey="pi_80_low"
                   name="80% Lower"
-                  stroke="rgba(56,189,248,0.6)"
+                  stroke="rgba(227,66,52,0.5)"
                   strokeDasharray="2 2"
                   dot={false}
                   isAnimationActive={false}
@@ -431,7 +431,7 @@ export default function ForecastingPage() {
                   type="monotone"
                   dataKey="point_forecast"
                   name="Point Forecast"
-                  stroke="#FFFFFF"
+                  stroke="#E34234"
                   strokeWidth={2.5}
                   dot={{ r: 2.5, fill: CHART_COLORS.accent }}
                   isAnimationActive={false}
@@ -517,7 +517,7 @@ export default function ForecastingPage() {
                   contentStyle={{ backgroundColor: CHART_COLORS.tooltipBg, borderColor: CHART_COLORS.tooltipBorder, borderRadius: 8, fontSize: 12 }}
                 />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Bar dataKey="historical" name="Historical" fill={CHART_COLORS.cyan} radius={[4, 4, 0, 0]} isAnimationActive={false} />
+                <Bar dataKey="historical" name="Historical" fill="#202124" radius={[4, 4, 0, 0]} isAnimationActive={false} />
                 <Bar dataKey="forecast" name="Forecast" fill={CHART_COLORS.accent} radius={[4, 4, 0, 0]} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
@@ -597,18 +597,18 @@ export default function ForecastingPage() {
         <Card
           title="Model Assumptions & Operating Policy"
           subtitle="Conditions under which the baseline projection holds"
-          action={<AlertCircle className="h-4 w-4 text-[#8B7CFF]" />}
+          action={<AlertCircle className="h-4 w-4 text-[#E34234]" />}
         >
-          <ul className="space-y-2 text-xs text-slate-300">
+          <ul className="space-y-2 text-xs text-[#687078]">
             {fc.assumptions.map((a) => (
               <li key={a} className="flex items-start gap-2">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8B7CFF]" />
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E34234]" />
                 <span>{a}</span>
               </li>
             ))}
           </ul>
-          <div className="mt-4 rounded-lg border border-[#243149] bg-[#0B1220] p-3 text-xs text-slate-400">
-            <strong className="text-slate-200">Exploratory Diagnostics ({hist.total_days} post-launch days):</strong>{' '}
+          <div className="mt-4 rounded-lg border border-[#E7E2DC] bg-[#F8F6F2] p-3 text-xs text-[#687078]">
+            <strong className="text-[#202124]">Exploratory Diagnostics ({hist.total_days} post-launch days):</strong>{' '}
             {hist.diagnostics.map((d) => (
               <span key={d.scope} className="mr-3 inline-block">
                 {d.scope}: μ={d.mean_daily_orders}, Var/Mean={d.dispersion_ratio_var_over_mean.toFixed(2)}
@@ -620,17 +620,17 @@ export default function ForecastingPage() {
         <Card
           title="Forecast Limitations & Prediction Interval Explanation"
           subtitle="Why short history requires wide empirical uncertainty bounds"
-          action={<ShieldAlert className="h-4 w-4 text-[#FBBF24]" />}
+          action={<ShieldAlert className="h-4 w-4 text-[#C78727]" />}
         >
-          <ul className="space-y-2 text-xs text-slate-300">
+          <ul className="space-y-2 text-xs text-[#687078]">
             {fc.limitations.map((l) => (
               <li key={l} className="flex items-start gap-2">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FBBF24]" />
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C78727]" />
                 <span>{l}</span>
               </li>
             ))}
           </ul>
-          <div className="mt-4 rounded-lg border border-[#243149] bg-[#0B1220] p-3 text-xs text-slate-300">
+          <div className="mt-4 rounded-lg border border-[#E7E2DC] bg-[#F8F6F2] p-3 text-xs text-[#687078]">
             <strong>Interval Distinction:</strong> The shaded bands are{' '}
             <strong>prediction intervals for future daily order counts</strong> (incorporating daily count dispersion), not narrow confidence intervals for the historical mean.
           </div>

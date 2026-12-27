@@ -19,17 +19,17 @@ export function Card({
 }: CardProps) {
   return (
     <section
-      className={`rounded-xl border border-[#243149] ${
-        elevated ? 'bg-[#172238]' : 'bg-[#111A2B]'
-      } p-5 transition-colors ${className}`}
+      className={`rounded-lg border border-[#E7E2DC] ${
+        elevated ? 'bg-[#FFF4F1]' : 'bg-white shadow-[0_1px_2px_rgba(32,33,36,0.04)]'
+      } p-5 transition-colors duration-150 ${className}`}
     >
       {(title || subtitle || action) && (
         <header className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>
             {title && (
-              <h2 className="text-sm font-semibold tracking-tight text-slate-100">{title}</h2>
+              <h2 className="text-sm font-semibold tracking-tight text-[#202124]">{title}</h2>
             )}
-            {subtitle && <p className="mt-0.5 text-xs text-slate-400">{subtitle}</p>}
+            {subtitle && <p className="mt-0.5 text-xs text-[#687078]">{subtitle}</p>}
           </div>
           {action && <div className="shrink-0">{action}</div>}
         </header>

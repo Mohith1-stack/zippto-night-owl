@@ -35,11 +35,11 @@ import { fetchHourly, fetchNightDay, fetchTrends } from '../services/api';
 function heatColor(ratio: number, positiveGood = true): string {
   const clamped = Math.max(0, Math.min(1, ratio));
   if (positiveGood) {
-    const alpha = 0.14 + clamped * 0.56;
-    return `rgba(139, 124, 255, ${alpha.toFixed(2)})`;
+    const alpha = 0.06 + clamped * 0.24;
+    return `rgba(227, 66, 52, ${alpha.toFixed(2)})`;
   }
-  const alpha = 0.14 + clamped * 0.56;
-  return `rgba(248, 113, 113, ${alpha.toFixed(2)})`;
+  const alpha = 0.06 + clamped * 0.26;
+  return `rgba(184, 50, 37, ${alpha.toFixed(2)})`;
 }
 
 export default function NightDayPage() {
@@ -119,14 +119,14 @@ export default function NightDayPage() {
   return (
     <div className="space-y-6">
       {/* IST Window Notice */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#8B7CFF]/30 bg-[#111A2B] px-4 py-3 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E7E2DC] bg-white px-4 py-3 text-xs">
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone="accent">IST Classification Boundary</Badge>
-          <span className="text-slate-200">
+          <span className="text-[#202124]">
             <strong>Night:</strong> 00:00:00 to 03:59:59 Asia/Kolkata · <strong>Day:</strong> 04:00:00 to 23:59:59 Asia/Kolkata
           </span>
         </div>
-        <span className="text-slate-400">
+        <span className="text-[#687078]">
           {filters.city || 'All 4 Cities'} · {periodSummaryLabel}
         </span>
       </div>
@@ -170,14 +170,14 @@ export default function NightDayPage() {
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <Card
           title="24-Hour Order Distribution (IST)"
-          subtitle="Shaded purple zone highlights the 00:00–03:59 IST Night Owl window"
+          subtitle="Pale vermilion region highlights the 00:00–03:59 IST night window"
           className="lg:col-span-2"
         >
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={hoursWithLabels} margin={{ top: 12, right: 16, left: 0, bottom: 5 }}>
                 <CartesianGrid stroke={CHART_COLORS.grid} strokeDasharray="3 3" vertical={false} />
-                <ReferenceArea x1="00:00" x2="03:00" fill={CHART_COLORS.accent} fillOpacity={0.1} />
+                <ReferenceArea x1="00:00" x2="03:00" fill={CHART_COLORS.vermilionLight} fillOpacity={0.75} />
                 <XAxis dataKey="hour_label" stroke={CHART_COLORS.axis} fontSize={11} minTickGap={12} />
                 <YAxis stroke={CHART_COLORS.axis} fontSize={11} />
                 <Tooltip
@@ -239,7 +239,7 @@ export default function NightDayPage() {
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={hoursWithLabels} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
                 <CartesianGrid stroke={CHART_COLORS.grid} strokeDasharray="3 3" vertical={false} />
-                <ReferenceArea x1="00:00" x2="03:00" fill={CHART_COLORS.accent} fillOpacity={0.1} />
+                <ReferenceArea x1="00:00" x2="03:00" fill={CHART_COLORS.vermilionLight} fillOpacity={0.75} />
                 <XAxis dataKey="hour_label" stroke={CHART_COLORS.axis} fontSize={11} minTickGap={14} />
                 <YAxis stroke={CHART_COLORS.axis} fontSize={11} tickFormatter={(v) => `₹${v}`} />
                 <Tooltip
@@ -262,8 +262,8 @@ export default function NightDayPage() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={hoursWithLabels} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
                 <CartesianGrid stroke={CHART_COLORS.grid} strokeDasharray="3 3" vertical={false} />
-                <ReferenceArea x1="00:00" x2="03:00" fill={CHART_COLORS.accent} fillOpacity={0.08} />
-                <ReferenceLine y={0} stroke="#475569" />
+                <ReferenceArea x1="00:00" x2="03:00" fill={CHART_COLORS.vermilionLight} fillOpacity={0.65} />
+                <ReferenceLine y={0} stroke="#D5CFC7" />
                 <XAxis dataKey="hour_label" stroke={CHART_COLORS.axis} fontSize={11} minTickGap={14} />
                 <YAxis stroke={CHART_COLORS.axis} fontSize={11} tickFormatter={(v) => `₹${v}`} />
                 <Tooltip
@@ -293,7 +293,7 @@ export default function NightDayPage() {
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={hoursWithLabels} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
                 <CartesianGrid stroke={CHART_COLORS.grid} strokeDasharray="3 3" vertical={false} />
-                <ReferenceArea x1="00:00" x2="03:00" fill={CHART_COLORS.accent} fillOpacity={0.1} />
+                <ReferenceArea x1="00:00" x2="03:00" fill={CHART_COLORS.vermilionLight} fillOpacity={0.75} />
                 <XAxis dataKey="hour_label" stroke={CHART_COLORS.axis} fontSize={11} minTickGap={14} />
                 <YAxis stroke={CHART_COLORS.axis} fontSize={11} domain={[70, 100]} tickFormatter={(v) => `${v}%`} />
                 <Tooltip
@@ -316,7 +316,7 @@ export default function NightDayPage() {
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={hoursWithLabels} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
                 <CartesianGrid stroke={CHART_COLORS.grid} strokeDasharray="3 3" vertical={false} />
-                <ReferenceArea x1="00:00" x2="03:00" fill={CHART_COLORS.accent} fillOpacity={0.1} />
+                <ReferenceArea x1="00:00" x2="03:00" fill={CHART_COLORS.vermilionLight} fillOpacity={0.75} />
                 <XAxis dataKey="hour_label" stroke={CHART_COLORS.axis} fontSize={11} minTickGap={14} />
                 <YAxis stroke={CHART_COLORS.axis} fontSize={11} tickFormatter={(v) => `${v}%`} />
                 <Tooltip
@@ -367,7 +367,7 @@ export default function NightDayPage() {
         <div className="overflow-x-auto">
           <table className="min-w-full border-collapse text-xs">
             <thead>
-              <tr className="border-b border-[#243149] text-[11px] text-slate-400 uppercase">
+              <tr className="border-b border-[#E7E2DC] bg-[#F8F6F2] text-[11px] text-[#687078] uppercase">
                 <th className="px-3 py-2 text-left">Hour (IST)</th>
                 <th className="px-3 py-2 text-left">Window</th>
                 <th className="px-3 py-2 text-right">Orders</th>
@@ -378,7 +378,7 @@ export default function NightDayPage() {
                 <th className="px-3 py-2 text-right">CM / Order</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#243149]/60">
+            <tbody className="divide-y divide-[#E7E2DC]">
               {hoursWithLabels.map((h) => {
                 const isNight = h.day_part === 'Night';
                 const boundaryMark =
@@ -392,16 +392,16 @@ export default function NightDayPage() {
                     key={h.hour_key}
                     className={
                       h.hour_key === 4
-                        ? 'border-t-2 border-[#8B7CFF]'
+                        ? 'border-t-2 border-[#E34234]'
                         : isNight
-                          ? 'bg-[#8B7CFF]/5'
+                          ? 'bg-[#FFF4F1]'
                           : ''
                     }
                   >
-                    <td className="px-3 py-2 font-mono font-medium text-slate-200">
+                    <td className="px-3 py-2 font-mono font-medium text-[#202124]">
                       {h.hour_label}
                       {boundaryMark && (
-                        <span className="ml-2 text-[10px] font-sans font-semibold text-[#8B7CFF]">
+                        <span className="ml-2 text-[10px] font-sans font-semibold text-[#E34234]">
                           {boundaryMark}
                         </span>
                       )}
@@ -410,29 +410,29 @@ export default function NightDayPage() {
                       <Badge tone={isNight ? 'accent' : 'neutral'}>{h.day_part}</Badge>
                     </td>
                     <td
-                      className="px-3 py-2 text-right font-medium tabular-nums"
+                      className="px-3 py-2 text-right font-medium text-[#202124] tabular-nums"
                       style={{ backgroundColor: heatColor(h.delivered_orders / maxOrders, true) }}
                     >
                       {formatNumber(h.delivered_orders)}
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-slate-200">
+                    <td className="px-3 py-2 text-right tabular-nums text-[#202124]">
                       {formatINR(h.aov_gross_gmv, true)}
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-slate-300">
+                    <td className="px-3 py-2 text-right tabular-nums text-[#687078]">
                       {formatINR(h.rider_cost_per_order, true)}
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-slate-200">
+                    <td className="px-3 py-2 text-right tabular-nums text-[#202124]">
                       {formatPercent(h.on_time_pct)}
                     </td>
                     <td
-                      className="px-3 py-2 text-right tabular-nums text-slate-100"
+                      className="px-3 py-2 text-right tabular-nums text-[#202124]"
                       style={{ backgroundColor: heatColor(h.refund_rate_pct / maxRefund, false) }}
                     >
                       {formatPercent(h.refund_rate_pct)}
                     </td>
                     <td
                       className={`px-3 py-2 text-right font-semibold tabular-nums ${
-                        h.cm_per_order < 0 ? 'text-[#F87171]' : 'text-[#22C55E]'
+                        h.cm_per_order < 0 ? 'text-[#B83225]' : 'text-[#16835D]'
                       }`}
                     >
                       {formatSignedINR(h.cm_per_order, true)}
