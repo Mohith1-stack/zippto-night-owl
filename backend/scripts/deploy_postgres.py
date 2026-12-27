@@ -23,9 +23,9 @@ sys.path.insert(0, str(BACKEND_DIR))
 
 from app.core.config import settings
 from app.services.question_answers import compute_all_12_questions
-from app.services.warehouse_loader import load_warehouse_from_processed
-from app.services.warehouse_migrations import apply_warehouse_migrations
-from app.services.warehouse_validation import validate_warehouse_integrity
+from app.services.warehouse_loader import load_warehouse
+from app.services.migrations import apply_migrations
+from app.services.warehouse_validation import validate_warehouse
 
 EXPECTED_COUNTS = {
     "raw_orders": 340249,
@@ -58,19 +58,19 @@ def main() -> int:
 
     t0 = time.perf_counter()
     print("1/4 Applying versioned DDL migrations...")
-    apply_warehouse_migrations(engine)
+    apply_migrations(engine)
 
     print("2/4 Running idempotent chunked warehouse loader...")
     processed_dir = ROOT_DIR / "data" / "processed"
     raw_dir = ROOT_DIR / "data" / "raw"
-    load_stats = load_warehouse_from_processed(engine, processed_dir=processed_dir, raw_dir=raw_dir)
+    load_stats = load_warehouse(engine,raw_dir=raw_dir,processed_dir=processed_dir)
     load_secs = round(time.perf_counter() - t0, 2)
 
     print("3/4 Running integrity checks & exact row-count reconciliation...")
     from sqlalchemy.orm import sessionmaker
     Session = sessionmaker(bind=engine)
     with Session() as db:
-        val = validate_warehouse_integrity(db)
+        val = validate_warehouse(engine)
         actual_counts = {
             "raw_orders": db.execute(text("SELECT COUNT(*) FROM raw_orders")).scalar_one(),
             "unique_raw_order_ids": db.execute(text("SELECT COUNT(DISTINCT order_id) FROM raw_orders")).scalar_one(),
@@ -110,7 +110,7 @@ def main() -> int:
         "load_summary": load_stats,
     }
     print(json.dumps(report, indent=2, default=str))
-    return 0 if not mismatches else 3
+    return 0 if not mismatches and val["all_checks_passed"] else 3
 
 
 if __name__ == "__main__":
